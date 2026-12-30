@@ -1,4 +1,6 @@
 ---
+// Parked: the leading underscore keeps Astro from building this page. To publish, drop the
+// underscore from the file name and set draft: false in src/content/blog/tanzania-education.md.
 // A post with a page of its own: it keeps its own colours in light and dark mode.
 // Words are in public/blog/tanzania-education/text.js, numbers in data.js, charts in page.js.
 // The empty tags below are filled by page.js: data-t is a key in text.js, data-n is a source.
@@ -6,12 +8,27 @@ import "@fontsource-variable/schibsted-grotesk";
 import { getEntry } from "astro:content";
 import Footer from "../../components/Footer.astro";
 import Header from "../../components/Header.astro";
+import Toc from "../../components/Toc.astro";
 import { site } from "../../config";
+import { formatDate } from "../../utils";
 
 const post = (await getEntry("blog", "tanzania-education"))!.data;
 const url = new URL("/blog/tanzania-education/", Astro.site);
 const title = `${post.title} · ${site.name}`;
 const dir = "/blog/tanzania-education";
+// Contents list: short names for the sections, in page order (the headings themselves are in text.js)
+const sections = [
+	{ id: "intro", text: "Start" },
+	{ id: "exams", text: "1 in 10 pass maths" },
+	{ id: "kenya", text: "Kenya keeps more students" },
+	{ id: "abroad", text: "Few Tanzanians abroad" },
+	{ id: "language", text: "Is it English?" },
+	{ id: "gender", text: "Girls and boys" },
+	{ id: "places", text: "Dar vs the rest" },
+	{ id: "subjects", text: "Subjects and mistakes" },
+	{ id: "end", text: "Where students are lost" },
+	{ id: "appendix", text: "Appendix" },
+];
 ---
 
 <!doctype html>
@@ -25,7 +42,8 @@ const dir = "/blog/tanzania-education";
 		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
 		<link rel="icon" href="/favicon.png" type="image/png" />
 		<link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
-		<meta name="theme-color" content="#e5e8eb" />
+		<meta name="theme-color" content="#e5e8eb" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0f1a22" media="(prefers-color-scheme: dark)" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={post.description} />
 		<meta property="og:url" content={url} />
@@ -51,7 +69,7 @@ const dir = "/blog/tanzania-education";
 		<div class="site-top"><Header /></div>
 		<main>
 <div class="bar0"></div>
-<div class="w" id="top"><h1 data-t="h1"></h1><p class="pn" data-t="d0"></p><p class="pn" data-t="d00"></p><p class="pn" data-t="d01"></p><ol id="sys"></ol><h2 data-t="h10" style="margin-top:64px"></h2><p class="dek" data-t="dek"></p>
+<div class="w" id="intro"><h1 data-t="h1"></h1><p class="when"><time datetime={post.publishDate.toISOString()}>{formatDate(post.publishDate)}</time></p><p class="pn" data-t="d0"></p><p class="pn" data-t="d00"></p><p class="pn" data-t="d01"></p><ol id="sys"></ol><h2 id="exams" data-t="h10" style="margin-top:64px"></h2><p class="dek" data-t="dek"></p>
 <figure><h3 data-t="w1"></h3><p class="st" data-t="w1s"></p><svg class="c" id="f4" style="height:360px" role="img"></svg><p class="no" data-t="wm"></p><p class="so" data-n="nectawb"></p></figure>
 <figure><h3 data-t="c1"></h3><p class="st" data-t="c1s"></p><svg class="c" id="per" style="height:280px" role="img"></svg><p class="no" data-t="c1n"></p><p class="so" data-n="nectawb"></p><div id="tb1"></div></figure></div>
 
@@ -81,13 +99,14 @@ const dir = "/blog/tanzania-education";
 <section id="subjects"><div class="w"><h2 data-t="hs"></h2><p class="dek" data-t="ds"></p></div><div class="pick"><div class="w"><label><span data-t="sub"></span><select id="ss"></select></label></div></div>
 <div class="w"><figure id="fg"><h3 data-t="s1"></h3><p class="st" data-t="s1s"></p><div class="key s" id="sk"></div><div class="sk" id="gr"></div><p class="no" data-t="s1n"></p><p class="so" data-n="necta"></p></figure>
 <figure><h3 id="trh"></h3><p class="st" data-t="s2s"></p><div class="two"><div><b class="mm" id="t7h"></b><svg class="c" id="tr7" style="height:240px" role="img"></svg></div><div><b class="mm" id="t4h"></b><svg class="c" id="tr4" style="height:240px" role="img"></svg></div></div><p class="no" id="gpb"></p><p class="so" data-n="necta"></p></figure>
-<figure id="fh"><h3 id="hh"></h3><p class="st" id="hsb"></p><div class="ctl" id="hl"><div class="seg" role="group"><button id="b4"></button><button id="b7"></button></div></div><div id="ten" style="margin-top:14px"></div><button class="btn" id="hm"></button><p class="no" data-t="hn"></p><details id="hd"><summary data-t="yby"></summary><div class="key s" id="hkey"></div><div id="heat" style="margin-top:12px"></div></details><p class="so" data-n="cira"></p></figure>
+<figure id="fh"><h3 id="hh"></h3><p class="st" id="hsb"></p><div class="ctl" id="hl"><div class="seg" role="group" aria-label="Exam"><button id="b4"></button><button id="b7"></button></div></div><div id="ten" style="margin-top:14px"></div><button class="btn" id="hm"></button><p class="no" data-t="hn"></p><details id="hd"><summary data-t="yby"></summary><div class="key s" id="hkey"></div><div id="heat" style="margin-top:12px"></div></details><p class="so" data-n="cira"></p></figure>
 <figure id="fd"><h3 id="dh"></h3><p class="st" data-t="d1s"></p><div class="key s" id="dk"></div><div id="dn" style="margin-top:8px"></div><p id="dq" style="margin-top:26px;font-size:16px;line-height:1.4;max-width:62ch"></p><div id="dots" style="margin-top:10px"></div><p class="no" data-t="dqn"></p><p class="so" data-n="cira"></p></figure>
 <figure id="ft"><h3 data-t="ty"></h3><p class="st" data-t="tys"></p><div id="typ" style="margin-top:12px"></div><p class="so" data-n="cira"></p></figure>
 <figure id="fx"><h3 data-t="hd"></h3><p class="st" id="hdx"></p><div id="hard"></div><p class="so" data-n="cira"></p></figure>
 </div></section>
 <section id="end"><div class="w"><h2 data-t="he"></h2><p class="pn" data-t="e01"></p><p class="pn" data-t="e02"></p><p class="pn" data-t="e03"></p></div></section>
-<div class="w" id="foot" style="margin-top:56px;padding-bottom:40px"></div><div id="tip" role="status"></div>
+<div class="w" id="appendix" style="margin-top:56px;padding-bottom:40px"></div><div id="tip" aria-hidden="true"></div>
+<Toc items={sections} title="On this page" />
 		</main>
 		<script is:inline src={`${dir}/data.js`}></script>
 		<script is:inline src={`${dir}/text.js`}></script>
@@ -95,12 +114,6 @@ const dir = "/blog/tanzania-education";
 		<div class="endnav" role="navigation" aria-label="After this post">
 			<div><a href="#" data-top>↑ Back to top</a><a href="/blog/">All posts →</a></div>
 		</div>
-		<script is:inline>
-			document.querySelector("[data-top]").addEventListener("click", (e) => {
-				e.preventDefault();
-				scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-			});
-		</script>
 		<div class="foot"><Footer /></div>
 	</body>
 </html>
@@ -118,6 +131,7 @@ const dir = "/blog/tanzania-education";
 		--accent-soft: rgb(10 158 150 / 0.12);
 		display: flow-root;
 		background: var(--bg);
+		line-height: 1.65;
 	}
 	:root[data-theme="dark"] .site-top {
 		--bg: #0f1a22;
