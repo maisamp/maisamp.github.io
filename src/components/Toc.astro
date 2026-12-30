@@ -98,7 +98,11 @@ const { items, title } = Astro.props;
 			open(false);
 			pinned = null;
 			history.replaceState(null, "", location.pathname + location.search);
-			scrollTo({ top: 0, behavior: calm.matches ? "instant" : "smooth" });
+			// From far down, jump to a screen from the top and glide the rest, so a long page can't stall halfway.
+			// ("auto" rather than "instant": older Safari rejects "instant" and wouldn't scroll at all.)
+			if (calm.matches) return scrollTo(0, 0);
+			if (scrollY > innerHeight * 1.5) scrollTo(0, innerHeight);
+			scrollTo({ top: 0, behavior: "smooth" });
 		}),
 	);
 	addEventListener("pointerdown", (e) => {

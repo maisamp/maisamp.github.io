@@ -64,13 +64,13 @@ const rows=()=>{const k=r=>by=='pct'?r.pct:r.p22-r.p12,s=[...R].sort((a,b)=>k(b)
  // on a phone the map is off the screen when you tap a row, so the text opens under that row as well
  if(open&&narrow.matches)$('#rows .me').insertAdjacentHTML('afterend',`<p class="rd">${r.about?.en?T(r.about):about}</p>`);
  $('#more').innerHTML=T(all?U.less:U.allreg);$('#bp').setAttribute('aria-pressed',by=='pct');$('#bn').setAttribute('aria-pressed',by!='pct');
- document.querySelectorAll('.row').forEach(b=>b.onclick=()=>{const y=b.getBoundingClientRect().top;open=!(open&&cur==b.dataset.r);cur=b.dataset.r;rows();const me=$('#rows .me');me.focus({preventScroll:true});if(narrow.matches)scrollBy({top:me.getBoundingClientRect().top-y,behavior:'instant'})});say($('.reg'))};
+ document.querySelectorAll('.row').forEach(b=>b.onclick=()=>{const y=b.getBoundingClientRect().top;open=!(open&&cur==b.dataset.r);cur=b.dataset.r;rows();const me=$('#rows .me');me.focus({preventScroll:true});if(narrow.matches)scrollBy({top:me.getBoundingClientRect().top-y,behavior:'auto'})});say($('.reg'))};
 document.querySelectorAll('#rm path').forEach(p=>p.onclick=()=>{cur=p.dataset.r;open=false;rows()});
 $('#bp').onclick=()=>{by='pct';rows()};$('#bn').onclick=()=>{by='num';rows()};$('#more').onclick=()=>{all=!all;rows()};
 const city=k=>{const c=$('#city');c.innerHTML=story(CITIES[k]);wire(c);say(c);document.querySelectorAll('.pick button').forEach((b,i)=>b.setAttribute('aria-pressed',i==k))};
 document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{city(+b.dataset.c);if(!narrow.matches)return;
  // bring the new picture fully onto the screen
- const d=$('#city .v').getBoundingClientRect().bottom+12-innerHeight;if(d>0)scrollBy({top:d,behavior:calm.matches?'instant':'smooth'})});city(0);rows();
+ const d=$('#city .v').getBoundingClientRect().bottom+12-innerHeight;if(d>0)scrollBy({top:d,behavior:calm.matches?'auto':'smooth'})});city(0);rows();
 {const t=$('.toc'),b=$('.tb'),L=[...t.querySelectorAll('i')],A=[...t.querySelectorAll('li:not(.top) a')];let last=scrollY,at=-1,q=0,hold=0;
  const open=o=>{t.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o&&at>=0){const l=$('#tl');l.scrollTop=A[at].offsetTop-l.clientHeight/2}};
  const mark=()=>{q=0;const r=SECT.map(s=>s.getBoundingClientRect()),y=scrollY,end=y+innerHeight>=document.documentElement.scrollHeight-4;
@@ -82,9 +82,11 @@ document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{city(+b.data
   if(Math.abs(y-last)>6){if(performance.now()>hold)t.classList.toggle('up',y<last&&y>innerHeight*.6);last=y}};
  const ask=()=>{q||=requestAnimationFrame(mark)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);mark();
  b.onclick=()=>open(!t.classList.contains('open'));
- A.forEach((a,i)=>a.onclick=e=>{e.preventDefault();open(false);const s=SECT[i],d=s.getBoundingClientRect().top;hold=performance.now()+900;t.classList.add('up');s.tabIndex=-1;s.focus({preventScroll:true});scrollTo({top:i?scrollY+d:0,behavior:calm.matches||Math.abs(d)>innerHeight*2.5?'instant':'smooth'})});
+ A.forEach((a,i)=>a.onclick=e=>{e.preventDefault();open(false);const s=SECT[i],d=s.getBoundingClientRect().top;hold=performance.now()+900;t.classList.add('up');s.tabIndex=-1;s.focus({preventScroll:true});scrollTo({top:i?scrollY+d:0,behavior:calm.matches||Math.abs(d)>innerHeight*2.5?'auto':'smooth'})});
  // "Top" in the list and "Back to top" at the end both go to the very top
- document.querySelectorAll('.tl .top a,a[data-top]').forEach(a=>a.onclick=e=>{e.preventDefault();open(false);hold=performance.now()+900;history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:calm.matches?'instant':'smooth'})});
+ // From far down, jump to a screen from the top and glide the rest, so a long page (and Safari) can't stall halfway.
+ // Listening on the document also catches the end-of-page link, which comes after this script.
+ document.addEventListener('click',e=>{const a=e.target.closest('.tl .top a,a[data-top]');if(!a)return;e.preventDefault();open(false);hold=performance.now()+900;history.replaceState(null,'',location.pathname+location.search);if(calm.matches)return scrollTo(0,0);if(scrollY>innerHeight*1.5)scrollTo(0,innerHeight);scrollTo({top:0,behavior:'smooth'})});
  addEventListener('pointerdown',e=>{if(!t.contains(e.target))open(false)});addEventListener('keydown',e=>{if(e.key=='Escape'&&t.classList.contains('open')){open(false);b.focus()}})}
 let first=location.hash=='#sw'?'sw':null;try{first??=localStorage.getItem('lang')}catch{}pick(TWO&&first=='sw'?'sw':'en');
 }
