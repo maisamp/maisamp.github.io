@@ -5,7 +5,7 @@ import Base from "../../layouts/Base.astro";
 import { formatDate, published } from "../../utils";
 
 export async function getStaticPaths() {
-	const posts = await published("blog");
+	const posts = (await published("blog")).filter((p) => !p.data.ownPage);
 	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 

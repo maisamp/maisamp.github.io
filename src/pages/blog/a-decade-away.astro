@@ -1,0 +1,88 @@
+---
+// A post with a page of its own: it keeps its own colours in light and dark mode.
+// Its pictures, text (data.js) and styles are in public/blog/a-decade-away/.
+import "@fontsource-variable/schibsted-grotesk";
+import { getEntry } from "astro:content";
+import Footer from "../../components/Footer.astro";
+import { nav, site } from "../../config";
+import { formatDate } from "../../utils";
+
+const post = (await getEntry("blog", "a-decade-away"))!.data;
+const url = new URL("/blog/a-decade-away/", Astro.site);
+const title = `${post.title} · ${site.name}`;
+const dir = "/blog/a-decade-away";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={post.description} />
+		<link rel="canonical" href={url} />
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon.png" type="image/png" />
+		<link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+		<meta name="theme-color" content="#08090d" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={post.description} />
+		<meta property="og:url" content={url} />
+		<meta property="og:type" content="article" />
+		<meta property="og:image" content={new URL(post.cover!, Astro.site)} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href={`${dir}/style.css`} />
+	</head>
+	<body>
+		<nav class="site" aria-label="Main">
+			<a class="name" href="/">{site.name}</a>
+			{nav.map((n) => <a href={n.href} class:list={{ on: n.href === "/blog/" }}>{n.label}</a>)}
+		</nav>
+		<main id="m" data-date={formatDate(post.publishDate)}></main>
+		<script is:inline src={`${dir}/data.js`}></script>
+		<script is:inline src={`${dir}/viewer.js`}></script>
+		<script is:inline src={`${dir}/page.js`}></script>
+		<div class="foot"><Footer /></div>
+	</body>
+</html>
+
+<style is:global>
+	nav.site {
+		left: 0;
+		right: 0;
+		max-width: 1240px;
+		margin: auto;
+		padding: 0 max(4vw, 16px);
+		display: flex;
+		align-items: center;
+		gap: 20px;
+		font-size: 15px;
+	}
+	nav.site a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: #b3aca6;
+		text-decoration: none;
+	}
+	nav.site a:hover,
+	nav.site .on {
+		color: #fff;
+	}
+	nav.site .name {
+		font-size: 19px;
+		color: #f7f1ea;
+		margin-right: 4px;
+	}
+	.foot {
+		--muted: var(--mute);
+		--accent-fill: #b23a1c;
+		--on-accent: #fff;
+		border-top: 1px solid var(--line);
+	}
+	.foot p {
+		max-width: none;
+	}
+</style>

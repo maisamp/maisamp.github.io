@@ -14,6 +14,8 @@ const blog = defineCollection({
 		// Optional cover shown under the title and used as the link preview, e.g. /assets/post/cover.jpg (1200x630)
 		cover: z.string().optional(),
 		coverAlt: z.string().default(""),
+		// The post has a page of its own in src/pages/blog/, so [...slug].astro skips it
+		ownPage: z.boolean().default(false),
 		// Optional links shown on the post's card on the Blog page, e.g. the project's GitHub
 		links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
 		draft,
