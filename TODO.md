@@ -13,7 +13,7 @@ Placeholders are in for everything below. Tick things off as you send them, and 
 ## Content
 
 - [x] **Social links:** GitHub and LinkedIn. (Add more any time in `src/config.ts`.)
-- [ ] **Bio:** one bio now, no toggle. To be rewritten together. (`src/content/bio/about.md`)
+- [x] **Bio:** written. Tweak any time in `src/content/bio/about.md`.
 - [ ] **CV (PDF), when you want the Résumé tab back.** It's hidden for now.
 - [ ] **Books:** for each one: title, author, a cover image, and a paragraph or two on why you loved it. (Each gets a share link like `maisamp.github.io/books/shoe-dog/`.)
 - [ ] **Human photos:** for each moment: 1–3 photos, a title, the month, and a couple of sentences.
@@ -23,5 +23,5 @@ Placeholders are in for everything below. Tick things off as you send them, and 
 
 - [x] **Portrait style:** Poster.
 - [ ] A new name for **Human**? (It's one line in `src/config.ts`.)
-- [ ] OK with the link-preview tagline: *"Engineer in San Francisco. Hardware, with AI in the loop."*? (`public/og.jpg`)
+- [ ] **Link-preview card tagline** still says *"Engineer in San Francisco. Hardware, with AI in the loop."*: update to match the new bio? (`public/og.jpg`)
 - [ ] Custom domain (e.g. `maisam.dev`), or stay on `maisamp.github.io`?

@@ -2,7 +2,7 @@
 
 export const site = {
 	name: "Maisam Pyarali",
-	description: "Engineer in San Francisco. Building things, lately with AI in the loop on hardware design.",
+	description: "I grew up in Arusha, Tanzania, live in San Francisco and work at Antioch. Notes on the things I build.",
 };
 
 export const nav = [

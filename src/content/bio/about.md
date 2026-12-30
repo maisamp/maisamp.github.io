@@ -1,7 +1,7 @@
 ---
-# The bio on the About page. Placeholder text for now: to be rewritten.
+# The bio on the About page.
 ---
 
-I'm an engineer in San Francisco. I like building things. Lately I've been obsessed with what happens when you put AI in the loop with hardware design. Would recommend.
+I grew up in Arusha, Tanzania, and came to California ten years ago for college at Stanford. These days I live in San Francisco and work at Antioch. I think the way we design, build and test hardware is about to change a lot with the help of AI, and at Antioch we're working to make that change happen.
 
-Right now I'm building [ee-in-a-box](https://github.com/ee-in-a-box), open-source tools that give hardware engineers the kind of AI help software engineers already take for granted. The first one, [altium-copilot](/blog/altium-copilot/), gives Claude live access to your Altium project.
+I also enjoy building things, and I've always had more questions than time to answer them. AI has changed that. Things I used to just wonder about have turned into weekend projects. I'm writing them up as I go, so you'll find more of them on my [blog](/blog/).
