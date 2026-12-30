@@ -28,6 +28,10 @@ const minutes = Math.max(1, Math.round(words / 230));
 		<div class="prose">
 			<Content />
 		</div>
+		<nav class="endnav" aria-label="After this post">
+			<a href="#" data-top>↑ Back to top</a>
+			<a href="/blog/">All posts →</a>
+		</nav>
 	</article>
 	{showToc && <Toc items={toc} title="On this page" />}
 </Base>
@@ -50,6 +54,25 @@ const minutes = Math.max(1, Math.round(words / 230));
 		letter-spacing: -0.02em;
 		text-wrap: balance;
 		margin: 0.75rem 0 0.6rem;
+	}
+
+	.endnav {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 3rem;
+		padding-top: 1.1rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	.endnav a {
+		color: var(--accent);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.endnav a:hover {
+		text-decoration: underline;
 	}
 
 	.cover {

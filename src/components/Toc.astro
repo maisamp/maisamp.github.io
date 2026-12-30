@@ -17,6 +17,7 @@ const { items, title } = Astro.props;
 	<div class="tl" id="toc-list">
 		<p class="tt">{title}</p>
 		<ol>
+			<li class="top"><a href="#">↑ Top</a></li>
 			{
 				items.map((i) => (
 					<li class:list={[{ sub: (i.depth ?? 2) > 2 }]}>
@@ -34,7 +35,8 @@ const { items, title } = Astro.props;
 	const toc = document.querySelector<HTMLElement>(".toc")!;
 	const button = toc.querySelector<HTMLButtonElement>(".tb")!;
 	const lines = [...toc.querySelectorAll<HTMLElement>(".tb i")];
-	const links = [...toc.querySelectorAll<HTMLAnchorElement>(".tl a")];
+	const links = [...toc.querySelectorAll<HTMLAnchorElement>(".tl a[data-id]")];
+	const calm = matchMedia("(prefers-reduced-motion: reduce)");
 	const targets = links.map((a) => document.getElementById(a.dataset.id!));
 
 	// A linked item stays selected until you scroll yourself
@@ -87,6 +89,16 @@ const { items, title } = Astro.props;
 			pinned = i;
 			mark(i);
 			open(false);
+		}),
+	);
+	// "Top" (and any other "back to top" link on the page) scrolls up and clears the address bar's #section
+	document.querySelectorAll<HTMLAnchorElement>('.tl .top a, a[data-top]').forEach((a) =>
+		a.addEventListener("click", (e) => {
+			e.preventDefault();
+			open(false);
+			pinned = null;
+			history.replaceState(null, "", location.pathname + location.search);
+			scrollTo({ top: 0, behavior: calm.matches ? "instant" : "smooth" });
 		}),
 	);
 	addEventListener("pointerdown", (e) => {
@@ -192,6 +204,13 @@ const { items, title } = Astro.props;
 		line-height: 1.35;
 		text-decoration: none;
 		color: var(--muted);
+	}
+
+	.tl .top a {
+		border-left-color: transparent;
+		color: var(--accent);
+		font-weight: 600;
+		padding-bottom: 9px;
 	}
 
 	.tl .sub a {

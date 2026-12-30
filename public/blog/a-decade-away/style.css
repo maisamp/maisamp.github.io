@@ -121,3 +121,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* big numbers stay on one line (fit.js shrinks any that would wrap) */
 .n{white-space:nowrap;overflow-wrap:normal}
+
+/* "Top" at the head of the contents list */
+.toc .top a{border-left-color:transparent;color:var(--hot);font-weight:600;padding-bottom:9px}
+
+/* after the post: back to top, or on to the other posts */
+.endnav{display:flex;justify-content:space-between;gap:1rem;max-width:1240px;margin:clamp(40px,5vw,64px) auto clamp(28px,4vw,48px);padding:18px max(4vw,16px) 0}
+.endnav>div{display:flex;justify-content:space-between;gap:1rem;width:100%;padding-top:18px;border-top:1px solid var(--line)}
+.endnav a{color:var(--hot);font-weight:700;text-decoration:none}
+.endnav a:hover{text-decoration:underline}

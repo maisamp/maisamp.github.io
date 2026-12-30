@@ -38,7 +38,7 @@ ${CHAPTERS.map(c=>`<section class="band ${c.cls||''}" style="padding-bottom:0"><
 // contents: short lines at the edge that open into a list (a round button on phones)
 const SECT=[...document.querySelectorAll('#m>header,#m>section')],SHORT={0:{en:'Start',sw:'Mwanzo'},2:{en:'Born since 2017',sw:'Waliozaliwa tangu 2017'},5:{en:'The move to Dodoma',sw:'Kuhamia Dodoma'},10:{en:'Changes you may have missed',sw:'Mabadiliko mengine'},11:{en:'People, region by region',sw:'Watu, mkoa kwa mkoa'}};
 const HEAD=[0,HERO.series.title,0,HOME.h,...CHAPTERS.map(c=>c.h),0,U.cityh,U.lifeh,END.h];
-$('#m').insertAdjacentHTML('beforebegin',`<aside class="toc" role="navigation" ${aria({en:'Contents',sw:'Yaliyomo'})}><button type="button" class="tb" aria-expanded="false" aria-controls="tl" ${aria({en:'Contents',sw:'Yaliyomo'})}>${SECT.map(()=>'<i></i>').join('')}</button><div class="tl" id="tl">${T({en:'On this page',sw:'Kwenye ukurasa huu'},'p','tt')}<ol>${SECT.map((s,i)=>`<li><a href="#s${i}">${T(SHORT[i]||HEAD[i])}</a></li>`).join('')}</ol></div></aside>`);
+$('#m').insertAdjacentHTML('beforebegin',`<aside class="toc" role="navigation" ${aria({en:'Contents',sw:'Yaliyomo'})}><button type="button" class="tb" aria-expanded="false" aria-controls="tl" ${aria({en:'Contents',sw:'Yaliyomo'})}>${SECT.map(()=>'<i></i>').join('')}</button><div class="tl" id="tl">${T({en:'On this page',sw:'Kwenye ukurasa huu'},'p','tt')}<ol><li class="top"><a href="#">↑ ${T({en:'Top',sw:'Juu'})}</a></li>${SECT.map((s,i)=>`<li><a href="#s${i}">${T(SHORT[i]||HEAD[i])}</a></li>`).join('')}</ol></div></aside>`);
 let lang='en';
 const say=(root=document)=>{root.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);const c=lang=='en'?'ariaEn':'ariaSw';root.querySelectorAll('[data-aria-en]').forEach(e=>e.setAttribute('aria-label',e.dataset[c]))};
 const pick=l=>{lang=l;document.documentElement.lang=l;say();if(TWO){for(const k of['en','sw'])$('#'+k).setAttribute('aria-pressed',k==l);try{localStorage.setItem('lang',l)}catch{}}};
@@ -71,7 +71,7 @@ const city=k=>{const c=$('#city');c.innerHTML=story(CITIES[k]);wire(c);say(c);do
 document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{city(+b.dataset.c);if(!narrow.matches)return;
  // bring the new picture fully onto the screen
  const d=$('#city .v').getBoundingClientRect().bottom+12-innerHeight;if(d>0)scrollBy({top:d,behavior:calm.matches?'instant':'smooth'})});city(0);rows();
-{const t=$('.toc'),b=$('.tb'),L=[...t.querySelectorAll('i')],A=[...t.querySelectorAll('a')];let last=scrollY,at=-1,q=0,hold=0;
+{const t=$('.toc'),b=$('.tb'),L=[...t.querySelectorAll('i')],A=[...t.querySelectorAll('li:not(.top) a')];let last=scrollY,at=-1,q=0,hold=0;
  const open=o=>{t.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o&&at>=0){const l=$('#tl');l.scrollTop=A[at].offsetTop-l.clientHeight/2}};
  const mark=()=>{q=0;const r=SECT.map(s=>s.getBoundingClientRect()),y=scrollY,end=y+innerHeight>=document.documentElement.scrollHeight-4;
   let k=r.findLastIndex(r=>r.top<=innerHeight*.4);if(end)k=r.length-1;if(k<0)k=0;
@@ -83,6 +83,8 @@ document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{city(+b.data
  const ask=()=>{q||=requestAnimationFrame(mark)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);mark();
  b.onclick=()=>open(!t.classList.contains('open'));
  A.forEach((a,i)=>a.onclick=e=>{e.preventDefault();open(false);const s=SECT[i],d=s.getBoundingClientRect().top;hold=performance.now()+900;t.classList.add('up');s.tabIndex=-1;s.focus({preventScroll:true});scrollTo({top:i?scrollY+d:0,behavior:calm.matches||Math.abs(d)>innerHeight*2.5?'instant':'smooth'})});
+ // "Top" in the list and "Back to top" at the end both go to the very top
+ document.querySelectorAll('.tl .top a,a[data-top]').forEach(a=>a.onclick=e=>{e.preventDefault();open(false);hold=performance.now()+900;history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:calm.matches?'instant':'smooth'})});
  addEventListener('pointerdown',e=>{if(!t.contains(e.target))open(false)});addEventListener('keydown',e=>{if(e.key=='Escape'&&t.classList.contains('open')){open(false);b.focus()}})}
 let first=location.hash=='#sw'?'sw':null;try{first??=localStorage.getItem('lang')}catch{}pick(TWO&&first=='sw'?'sw':'en');
 }
