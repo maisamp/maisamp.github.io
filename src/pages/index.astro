@@ -30,7 +30,7 @@ const posts = (await published("blog"))
 				posts.length > 0 && (
 					<section>
 						<h2 class="section-title">Latest writing</h2>
-						<PostList posts={posts} showDescription={false} />
+						<PostList posts={posts} />
 						<p class="more">
 							<a href="/blog/">All posts →</a>
 						</p>

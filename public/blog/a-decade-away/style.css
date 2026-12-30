@@ -107,3 +107,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media(prefers-reduced-motion:reduce){.toc,.toc .tl{transition:none}}@media print{.toc{display:none}}
 .when{margin-top:14px;font-size:15px;color:#b3aca6}
+
+/* zoomed in: the picture's edges fade softly into the page instead of stopping at a hard rectangle.
+   The fade sits above the picture but below the labels, date tags and slider handle. */
+.v{--edge:var(--bg)}
+.night .v{--edge:var(--night)}
+.earth .v{--edge:var(--earth)}
+.v::after,.v .b::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 40px 12px var(--edge);opacity:0;transition:opacity .35s}
+.v.in::after,.v.in .b::after{opacity:1}
+.v .a,.v .b,.v>.pin,.v .b .pin,.v .d,.v .h,.v input{z-index:2}
+@media(max-width:760px){.v::after,.v .b::after{box-shadow:inset 0 0 24px 8px var(--edge)}}
+@media(prefers-reduced-motion:reduce){.v::after,.v .b::after{transition:none}}
+
+/* big numbers stay on one line (fit.js shrinks any that would wrap) */
+.n{white-space:nowrap;overflow-wrap:normal}

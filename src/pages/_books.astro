@@ -16,14 +16,13 @@ const tone = (s: string) => tones[[...s].reduce((n, c) => n + c.charCodeAt(0), 0
 ---
 
 <Base title="Books" description="Books I loved.">
-	<div class="with-toc">
+	<div class="column">
 		<div class="main">
 			<h1 class="page-title">Books</h1>
 			<p class="page-intro">Books I loved.</p>
 
 			{rendered.length === 0 && <p class="empty">Coming soon.</p>}
 
-			{toc.length > 1 && <Toc items={toc} title="On the shelf" variant="inline" />}
 
 			{
 				rendered.map(({ id, data, Content }) => {
@@ -64,7 +63,7 @@ const tone = (s: string) => tones[[...s].reduce((n, c) => n + c.charCodeAt(0), 0
 			}
 		</div>
 
-		{toc.length > 1 && <Toc items={toc} title="On the shelf" variant="side" />}
+		{toc.length > 1 && <Toc items={toc} title="On the shelf" />}
 	</div>
 </Base>
 

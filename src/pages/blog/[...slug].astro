@@ -18,21 +18,18 @@ const minutes = Math.max(1, Math.round(words / 230));
 ---
 
 <Base title={post.data.title} description={post.data.description} image={post.data.cover}>
-	<div class="with-toc">
-		<article>
-			<a class="back" href="/blog/">← Blog</a>
-			<h1 class="post-title">{post.data.title}</h1>
-			<p class="meta">
-				<time datetime={post.data.publishDate.toISOString()}>{formatDate(post.data.publishDate)}</time> · {minutes} min read
-			</p>
-			{post.data.cover && <img class="cover" src={post.data.cover} alt={post.data.coverAlt} width="1200" height="630" />}
-			{showToc && <Toc items={toc} title="On this page" variant="inline" />}
-			<div class="prose">
-				<Content />
-			</div>
-		</article>
-		{showToc && <Toc items={toc} title="On this page" variant="side" />}
-	</div>
+	<article class="column">
+		<a class="back" href="/blog/">← Blog</a>
+		<h1 class="post-title">{post.data.title}</h1>
+		<p class="meta">
+			<time datetime={post.data.publishDate.toISOString()}>{formatDate(post.data.publishDate)}</time> · {minutes} min read
+		</p>
+		{post.data.cover && <img class="cover" src={post.data.cover} alt={post.data.coverAlt} width="1200" height="630" />}
+		<div class="prose">
+			<Content />
+		</div>
+	</article>
+	{showToc && <Toc items={toc} title="On this page" />}
 </Base>
 
 <style>

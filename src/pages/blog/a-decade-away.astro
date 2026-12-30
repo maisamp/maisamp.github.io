@@ -4,7 +4,8 @@
 import "@fontsource-variable/schibsted-grotesk";
 import { getEntry } from "astro:content";
 import Footer from "../../components/Footer.astro";
-import { nav, site } from "../../config";
+import Header from "../../components/Header.astro";
+import { site } from "../../config";
 import { formatDate } from "../../utils";
 
 const post = (await getEntry("blog", "a-decade-away"))!.data;
@@ -34,47 +35,62 @@ const dir = "/blog/a-decade-away";
 		<meta property="og:image:height" content="630" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="stylesheet" href={`${dir}/style.css`} />
+		<script is:inline>
+			// Same light/dark choice as the rest of the site, set before first paint
+			(() => {
+				let t;
+				try {
+					t = localStorage.getItem("theme");
+				} catch {}
+				if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+				document.documentElement.dataset.theme = t;
+			})();
+		</script>
 	</head>
 	<body>
-		<nav class="site" aria-label="Main">
-			<a class="name" href="/">{site.name}</a>
-			{nav.map((n) => <a href={n.href} class:list={{ on: n.href === "/blog/" }}>{n.label}</a>)}
-		</nav>
+		<div class="site-top"><Header /></div>
 		<main id="m" data-date={formatDate(post.publishDate)}></main>
 		<script is:inline src={`${dir}/data.js`}></script>
 		<script is:inline src={`${dir}/viewer.js`}></script>
 		<script is:inline src={`${dir}/page.js`}></script>
+		<script is:inline src={`${dir}/fit.js`}></script>
 		<div class="foot"><Footer /></div>
 	</body>
 </html>
 
 <style is:global>
-	nav.site {
-		left: 0;
-		right: 0;
-		max-width: 1240px;
-		margin: auto;
-		padding: 0 max(4vw, 16px);
-		display: flex;
-		align-items: center;
-		gap: 20px;
-		font-size: 15px;
+	/* The site header exactly as on every other page: same colours, light and dark */
+	.site-top {
+		--bg: #e5e8eb;
+		--surface: #eef1f3;
+		--name: #3d5870;
+		--heading: #2f4a62;
+		--muted: #4f6878;
+		--line: #9fb0bb;
+		--accent: #066e69;
+		--accent-soft: rgb(10 158 150 / 0.12);
+		display: flow-root;
+		background: var(--bg);
 	}
-	nav.site a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		color: #b3aca6;
-		text-decoration: none;
+	:root[data-theme="dark"] .site-top {
+		--bg: #0f1a22;
+		--surface: #16242e;
+		--name: #c9d8e2;
+		--heading: #e6eef3;
+		--muted: #93a6b3;
+		--line: #3f5463;
+		--accent: #2cc4bc;
+		--accent-soft: rgb(44 196 188 / 0.14);
 	}
-	nav.site a:hover,
-	nav.site .on {
-		color: #fff;
+	.site-top nav {
+		position: static;
 	}
-	nav.site .name {
-		font-size: 19px;
-		color: #f7f1ea;
-		margin-right: 4px;
+	/* the post has its own .tabs (the toggles inside it); keep those styles off the site's tabs */
+	.site-top .tabs {
+		background: none;
+		border-radius: 0;
+		padding: 0;
+		margin-bottom: 0;
 	}
 	.foot {
 		--muted: var(--mute);
