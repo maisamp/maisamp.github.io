@@ -1,5 +1,5 @@
 ---
-title: Stop pasting netlists. Give Claude real access to your Altium project.
+title: Giving Claude real access to Altium
 description: altium-copilot, an MCP server that gives Claude live access to your open Altium project, so it can review schematics and brainstorm circuits with real context.
 publishDate: 2026-04-19
 cover: /assets/post/cover-screenshot.jpg

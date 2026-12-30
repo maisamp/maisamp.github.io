@@ -206,14 +206,42 @@ img {
 	margin-top: 0;
 }
 
+/* Post headings: heavy and tight, as in A Decade Away */
 .prose h2 {
-	font-size: 1.45rem;
-	margin: 2.5rem 0 0.75rem;
+	font-size: clamp(1.6rem, 3.4vw, 2rem);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+	margin: 2.75rem 0 0.75rem;
 }
 
 .prose h3 {
-	font-size: 1.15rem;
+	font-size: 1.25rem;
+	font-weight: 750;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
 	margin: 2rem 0 0.5rem;
+}
+
+/* A big number with a caption under it. In a post:
+   <p class="stat"><strong>416,442 → 617,631</strong> people in Arusha, 2012 and 2022 censuses</p> */
+.prose .stat {
+	margin: 2rem 0;
+	color: var(--muted);
+	font-size: 1rem;
+	line-height: 1.45;
+}
+
+.prose .stat strong {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-size: clamp(1.9rem, 8.5vw, 3.2rem);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	color: var(--accent);
+	white-space: nowrap;
 }
 
 .prose p,

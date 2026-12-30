@@ -27,4 +27,9 @@ cover: /assets/post/my-cover.jpg   # optional
 The post itself.
 ```
 
-Images go in `public/assets/`. Add `draft: true` to keep a post off the live site while you work on it.
+Images go in `public/assets/`. To call out a figure as a big number, put this on its own line:
+
+```html
+<p class="stat"><strong>3 h → 4 min</strong> crossing the gulf, before and after the bridge</p>
+```
+ Add `draft: true` to keep a post off the live site while you work on it.
