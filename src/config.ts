@@ -7,11 +7,11 @@ export const site = {
 
 export const nav = [
 	{ href: "/", label: "About" },
-	{ href: "/projects/", label: "Projects" },
 	{ href: "/blog/", label: "Blog" },
 	{ href: "/books/", label: "Books" },
 	{ href: "/human/", label: "Human" },
-	{ href: "/resume/", label: "Résumé" },
+	// Résumé is hidden for now: rename src/pages/_resume.astro to resume.astro and add
+	// { href: "/resume/", label: "Résumé" } here to bring it back.
 ];
 
 // `icon` must be one of the names in src/components/Icon.astro

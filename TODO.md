@@ -13,12 +13,11 @@ Placeholders are in for everything below. Tick things off as you send them, and 
 ## Content
 
 - [x] **Social links:** GitHub and LinkedIn. (Add more any time in `src/config.ts`.)
-- [ ] **"Personal" bio tab:** a few sentences about life outside work, or bullet points and I'll draft it in your voice. (`src/content/bio/2-personal.md`)
-- [ ] **Check the "Professional" bio.** I added a second paragraph about ee-in-a-box. (`src/content/bio/1-professional.md`)
-- [ ] **CV (PDF):** I'll build the résumé page from it and add the download button. The current page is a skeleton with [brackets], and I guessed "Hardware Engineer".
+- [ ] **Bio:** one bio now, no toggle. To be rewritten together. (`src/content/bio/about.md`)
+- [ ] **CV (PDF), when you want the Résumé tab back.** It's hidden for now.
 - [ ] **Books:** for each one: title, author, a cover image, and a paragraph or two on why you loved it. (Each gets a share link like `maisamp.github.io/books/shoe-dog/`.)
 - [ ] **Human photos:** for each moment: 1–3 photos, a title, the month, and a couple of sentences.
-- [ ] **More projects?** For each: name, one-liner, links, and a screenshot or photo.
+- [ ] **More posts/projects?** Projects now live on the Blog: each is a post with an optional cover and links.
 
 ## Decisions (optional)
 

@@ -155,43 +155,6 @@ img {
 	font-style: italic;
 }
 
-/* ---------- Segmented control (bio toggle) ---------- */
-
-.seg {
-	display: inline-flex;
-	border: 1px solid var(--line);
-	border-radius: 8px;
-	overflow: hidden;
-	margin-bottom: 1.5rem;
-}
-
-.seg button {
-	font: inherit;
-	font-size: 0.95rem;
-	background: none;
-	border: 0;
-	color: var(--muted);
-	padding: 0.45rem 1.1rem;
-	cursor: pointer;
-	transition:
-		background-color 0.15s,
-		color 0.15s;
-}
-
-.seg button + button {
-	border-left: 1px solid var(--line);
-}
-
-.seg button[aria-selected="true"] {
-	background: var(--accent-fill);
-	color: var(--on-accent);
-}
-
-.seg button:not([aria-selected="true"]):hover {
-	background: var(--accent-soft);
-	color: var(--heading);
-}
-
 /* ---------- Dated list (posts) ---------- */
 
 .dated-list {

@@ -14,29 +14,16 @@ const blog = defineCollection({
 		// Optional cover shown under the title and used as the link preview, e.g. /assets/post/cover.jpg (1200x630)
 		cover: z.string().optional(),
 		coverAlt: z.string().default(""),
+		// Optional links shown on the post's card on the Blog page, e.g. the project's GitHub
+		links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
 		draft,
 	}),
 });
 
+// The About page bio: src/content/bio/about.md
 const bio = defineCollection({
 	loader: glob({ base: "./src/content/bio", pattern: "**/*.md" }),
-	schema: z.object({ label: z.string(), order: z.number() }),
-});
-
-const projects = defineCollection({
-	loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
-	schema: ({ image }) =>
-		z.object({
-			title: z.string(),
-			summary: z.string(),
-			date: z.coerce.date(),
-			// Either a file next to the .md (./thumb.png) or a path in /public (/assets/x.gif — use this for GIFs so they stay animated)
-			image: z.union([z.string().regex(/^\//), image()]).optional(),
-			imageAlt: z.string().default(""),
-			links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
-			tags: z.array(z.string()).default([]),
-			draft,
-		}),
+	schema: z.object({}),
 });
 
 const books = defineCollection({
@@ -67,4 +54,4 @@ const resume = defineCollection({
 	schema: z.object({ pdf: z.string().optional(), updated: z.coerce.date() }),
 });
 
-export const collections = { blog, bio, projects, books, human, resume };
+export const collections = { blog, bio, books, human, resume };

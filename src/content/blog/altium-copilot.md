@@ -1,12 +1,12 @@
 ---
 title: Stop pasting netlists. Give Claude real access to your Altium project.
-description: AI copilot for hardware design.
+description: altium-copilot, an MCP server that gives Claude live access to your open Altium project, so it can review schematics and brainstorm circuits with real context.
 publishDate: 2026-04-19
 cover: /assets/post/cover-screenshot.jpg
 coverAlt: Claude explaining the U12 buck converter next to the Altium schematic
-tags:
-  - altium
-  - mcp
+links:
+  - label: GitHub
+    href: https://github.com/ee-in-a-box/altium-copilot
 ---
 
 Hardware design has been slow to integrate with AI. Not because the AI isn't capable, it's because the CAD environments hardware engineers use every day are closed systems. There's no file system to read, no API to call, no standard interface that lets an LLM actually see what you're building.

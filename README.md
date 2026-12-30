@@ -14,12 +14,11 @@ Everything you'd normally edit lives in `src/content/`. Add `draft: true` to any
 
 | What | Where | Notes |
 |---|---|---|
-| Blog post | `src/content/blog/my-post.md` | `title`, `description`, `publishDate`. Images/GIFs go in `public/assets/…` |
-| Project | `src/content/projects/name.md` | `title`, `summary`, `date`, `image`, `links`, `tags`. Put the thumbnail next to the `.md` |
+| Blog post | `src/content/blog/my-post.md` | `title`, `description`, `publishDate`, optional `cover` and `links` (e.g. GitHub, shown on the Blog card). Images/GIFs go in `public/assets/…` |
 | Book | `src/content/books/title.md` | `title`, `author`, `read` (a date, only used for ordering). The review is the body: a paragraph or two. For a cover, drop an image into `src/content/books/covers/` with the same name, e.g. `title.jpg` |
 | Human | `src/content/human/some-moment/index.md` | One folder per moment, with its photos alongside; list them under `photos` |
-| Bio | `src/content/bio/` | One file per tab of the About toggle |
-| Résumé | `src/content/resume/resume.md` | Put the PDF at `public/resume.pdf` and set `pdf: /resume.pdf` |
+| Bio | `src/content/bio/about.md` | The text on the About page |
+| Résumé (hidden for now) | `src/content/resume/resume.md` | To show it: rename `src/pages/_resume.astro` to `resume.astro` and add it to the nav in `src/config.ts` |
 | Name, nav, social links | `src/config.ts` | |
 | Portrait | `src/assets/portrait.webp`, `portrait-round.webp` | Tall arch artwork for desktop, square crop for phones |
 

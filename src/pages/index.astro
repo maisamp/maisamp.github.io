@@ -1,12 +1,12 @@
 ---
-import { render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import Portrait from "../components/Portrait.astro";
 import PostList from "../components/PostList.astro";
 import Base from "../layouts/Base.astro";
 import { published } from "../utils";
 
-const bios = (await published("bio")).sort((a, b) => a.data.order - b.data.order);
-const rendered = await Promise.all(bios.map(async (b) => ({ ...b, Content: (await render(b)).Content })));
+const bio = await getEntry("bio", "about");
+const Bio = bio ? (await render(bio)).Content : null;
 
 const posts = (await published("blog"))
 	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
@@ -16,30 +16,11 @@ const posts = (await published("blog"))
 <Base>
 	<div class="about">
 		<div class="text">
-			{
-				rendered.length > 1 && (
-					<div class="seg" role="tablist" aria-label="Bio">
-						{rendered.map((b, i) => (
-							<button
-								type="button"
-								role="tab"
-								id={`tab-${b.id}`}
-								aria-controls={`panel-${b.id}`}
-								aria-selected={i === 0 ? "true" : "false"}
-							>
-								{b.data.label}
-							</button>
-						))}
-					</div>
-				)
-			}
-			{
-				rendered.map((b, i) => (
-					<div class="prose bio" role="tabpanel" id={`panel-${b.id}`} aria-labelledby={`tab-${b.id}`} hidden={i !== 0}>
-						<b.Content />
-					</div>
-				))
-			}
+			{Bio && (
+				<div class="prose bio">
+					<Bio />
+				</div>
+			)}
 
 			{
 				posts.length > 0 && (
@@ -58,18 +39,6 @@ const posts = (await published("blog"))
 	</div>
 </Base>
 
-<script>
-	const tabs = document.querySelectorAll<HTMLButtonElement>('.seg [role="tab"]');
-	tabs.forEach((tab) =>
-		tab.addEventListener("click", () => {
-			tabs.forEach((t) => {
-				const on = t === tab;
-				t.setAttribute("aria-selected", String(on));
-				document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on;
-			});
-		}),
-	);
-</script>
 
 <style>
 	.about {
@@ -83,10 +52,6 @@ const posts = (await published("blog"))
 	.about :global(.portrait) {
 		position: sticky;
 		top: 2rem;
-	}
-
-	.bio {
-		min-height: 9rem;
 	}
 
 	.more {
@@ -107,11 +72,6 @@ const posts = (await published("blog"))
 		}
 		.text {
 			width: 100%;
-		}
-		.seg {
-			display: flex;
-			width: fit-content;
-			margin-inline: auto;
 		}
 	}
 </style>

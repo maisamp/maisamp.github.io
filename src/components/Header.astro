@@ -88,28 +88,19 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
 		font-weight: 650;
 	}
 
-	/* Phones: a tidy 3 x 2 grid instead of a row that runs off-screen */
+	/* Phones: one boxed row of equal tabs instead of a row that runs off-screen */
 	@media (max-width: 640px) {
 		.site-header {
 			padding-top: 3.25rem;
 		}
 		.tabs {
 			display: grid;
-			grid-template-columns: repeat(3, 1fr);
+			grid-template-columns: repeat(4, 1fr);
 			width: 100%;
 			max-width: 420px;
 			border: 1px solid var(--line);
 			border-radius: 10px;
 			overflow: hidden;
-		}
-		.tabs li + li {
-			border-left: 0;
-		}
-		.tabs li:not(:nth-child(3n + 1)) {
-			border-left: 1px solid var(--line);
-		}
-		.tabs li:nth-child(n + 4) {
-			border-top: 1px solid var(--line);
 		}
 		.tabs a {
 			padding: 0.6rem 0.25rem;
