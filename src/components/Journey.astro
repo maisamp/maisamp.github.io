@@ -1,0 +1,218 @@
+---
+// A small hand-drawn-looking map of the flight from Arusha to San Francisco.
+// Rendered to SVG at build time (no map library is sent to the browser).
+import { geoInterpolate, geoNaturalEarth1, geoPath } from "d3-geo";
+import type { FeatureCollection, Geometry } from "geojson";
+import { feature } from "topojson-client";
+import type { GeometryCollection, Topology } from "topojson-specification";
+import world from "world-atlas/land-110m.json";
+
+const W = 640;
+const H = 300;
+
+// [longitude, latitude]
+const ARUSHA: [number, number] = [36.68, -3.37];
+const SF: [number, number] = [-122.42, 37.77];
+
+const topo = world as unknown as Topology<{ land: GeometryCollection }>;
+const land = feature(topo, topo.objects.land) as FeatureCollection<Geometry>;
+
+// Frame the part of the world the flight crosses: points along its edges
+// (a plain box this wide would curve over the pole on a globe)
+const edge: [number, number][] = [];
+for (let lon = -138; lon <= 62; lon += 4) edge.push([lon, -24], [lon, 70]);
+const frame = { type: "MultiPoint" as const, coordinates: edge };
+const projection = geoNaturalEarth1().fitExtent(
+	[
+		[0, 0],
+		[W, H],
+	],
+	frame,
+);
+// Only keep coastline that falls inside the picture
+projection.clipExtent([
+	[-10, -10],
+	[W + 10, H + 10],
+]);
+const path = geoPath(projection).digits(1);
+
+const landPath = path(land) ?? "";
+
+// The great-circle route, which is roughly how the plane flies
+const lerp = geoInterpolate(ARUSHA, SF);
+const route = { type: "LineString" as const, coordinates: Array.from({ length: 81 }, (_, i) => lerp(i / 80)) };
+const routePath = path(route) ?? "";
+
+const [ax, ay] = projection(ARUSHA)!;
+const [sx, sy] = projection(SF)!;
+---
+
+<figure class="journey" aria-label="Map of the flight from Arusha, Tanzania to San Francisco">
+	<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-hidden="true">
+		<defs>
+			<!-- roughen edges so the land reads as painted rather than printed -->
+			<filter id="journey-rough" x="-5%" y="-5%" width="110%" height="110%">
+				<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="edge" />
+				<feDisplacementMap in="SourceGraphic" in2="edge" scale="5" result="land" />
+				<!-- flat, lighter patches inside the land, like the poster portrait -->
+				<feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="noise" />
+				<feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.8 -0.75" result="soft" />
+				<feComponentTransfer in="soft" result="shape">
+					<feFuncA type="discrete" tableValues="0 0 0.6 0.6 1" />
+				</feComponentTransfer>
+				<feFlood class="patch" result="tint" />
+				<feComposite in="tint" in2="shape" operator="in" result="patches" />
+				<feComposite in="patches" in2="land" operator="in" result="patchesOnLand" />
+				<feMerge>
+					<feMergeNode in="land" />
+					<feMergeNode in="patchesOnLand" />
+				</feMerge>
+			</filter>
+			<!-- fades the land out before every edge of the picture -->
+			<radialGradient id="journey-fade" cx="50%" cy="50%" r="50%">
+				<stop offset="62%" stop-color="#fff" />
+				<stop offset="100%" stop-color="#000" />
+			</radialGradient>
+			<mask id="journey-vignette">
+				<rect width={W} height={H} fill="url(#journey-fade)" />
+			</mask>
+			<!-- drawn twice below: a soft offset shadow, then the land itself (fill comes from each <use>) -->
+			<path id="journey-land" d={landPath} filter="url(#journey-rough)" />
+			<mask id="journey-reveal">
+				<path class="reveal" d={routePath} pathLength="1" />
+			</mask>
+		</defs>
+
+		<g mask="url(#journey-vignette)">
+			<use href="#journey-land" class="land-shadow" transform="translate(2 3)" />
+			<use href="#journey-land" class="land" />
+		</g>
+
+		<g mask="url(#journey-reveal)">
+			<path class="route" d={routePath} />
+		</g>
+
+		<circle class="dot from" cx={ax} cy={ay} r="5" />
+		<circle class="dot to" cx={sx} cy={sy} r="5" />
+		<text class="label" x={ax + 10} y={ay + 18}>Arusha</text>
+		<text class="label" x={sx - 6} y={sy + 22} text-anchor="middle">San Francisco</text>
+
+		<g class="plane">
+			<path d="M-9 0 L6 -1.6 L9 0 L6 1.6 Z M-1 -1 L-4 -7 L-1.5 -7 L3 -1 Z M-1 1 L-4 7 L-1.5 7 L3 1 Z M-8 -0.6 L-10 -3.5 L-8.6 -3.5 L-6 -0.6 Z M-8 0.6 L-10 3.5 L-8.6 3.5 L-6 0.6 Z" />
+			<animateMotion dur="3.2s" begin="0s" fill="freeze" rotate="auto" keyPoints="0;0.955" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.25 1" path={routePath} />
+		</g>
+	</svg>
+</figure>
+
+<script>
+	// Respect reduced motion: jump straight to the end state
+	if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		const svg = document.querySelector<SVGSVGElement>(".journey svg");
+		svg?.pauseAnimations();
+		svg?.setCurrentTime(10);
+	}
+</script>
+
+<style>
+	.journey {
+		--land: #c9d2d9;
+		--land-shadow: rgb(40 67 92 / 0.12);
+		--route: var(--accent);
+		--from: #d9733f;
+		--to: var(--accent-fill);
+		--patch: rgb(255 255 255 / 0.45);
+		margin: 0.25rem 0 1.5rem;
+	}
+
+	:global(:root[data-theme="dark"]) .journey {
+		--land: #24343f;
+		--land-shadow: rgb(0 0 0 / 0.35);
+		--from: #e8743b;
+		--patch: rgb(120 150 170 / 0.22);
+	}
+
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+
+	.land {
+		fill: var(--land);
+	}
+
+	.patch {
+		flood-color: var(--patch);
+	}
+
+	.land-shadow {
+		fill: var(--land-shadow);
+	}
+
+	.route {
+		fill: none;
+		stroke: var(--route);
+		stroke-width: 2;
+		stroke-dasharray: 2 6;
+		stroke-linecap: round;
+	}
+
+	/* The route draws itself in step with the plane */
+	.reveal {
+		fill: none;
+		stroke: #fff;
+		stroke-width: 12;
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+		animation: draw 3.2s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+	}
+
+	@keyframes draw {
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	.dot {
+		stroke: var(--bg);
+		stroke-width: 2;
+	}
+
+	.from {
+		fill: var(--from);
+	}
+
+	.to {
+		fill: var(--to);
+	}
+
+	.label {
+		font: 600 13px "Quicksand Variable", "Quicksand", system-ui, sans-serif;
+		fill: var(--heading);
+		paint-order: stroke;
+		stroke: var(--bg);
+		stroke-width: 4px;
+		stroke-linejoin: round;
+	}
+
+	/* The drawing shrinks on phones, so the city names get bigger to stay readable */
+	@media (max-width: 520px) {
+		.label {
+			font-size: 22px;
+			stroke-width: 6px;
+		}
+	}
+
+	.plane path {
+		fill: var(--heading);
+	}
+
+
+	@media (prefers-reduced-motion: reduce) {
+		.reveal {
+			animation: none;
+			stroke-dashoffset: 0;
+		}
+	}
+</style>

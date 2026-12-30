@@ -1,12 +1,16 @@
 ---
 import { getEntry, render } from "astro:content";
+import Journey from "../components/Journey.astro";
 import Portrait from "../components/Portrait.astro";
 import PostList from "../components/PostList.astro";
 import Base from "../layouts/Base.astro";
 import { published } from "../utils";
 
-const bio = await getEntry("bio", "about");
-const Bio = bio ? (await render(bio)).Content : null;
+// The bio is two short files with the flight map between them
+const intro = await getEntry("bio", "1-intro");
+const more = await getEntry("bio", "2-more");
+const Intro = intro ? (await render(intro)).Content : null;
+const More = more ? (await render(more)).Content : null;
 
 const posts = (await published("blog"))
 	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
@@ -16,11 +20,11 @@ const posts = (await published("blog"))
 <Base>
 	<div class="about">
 		<div class="text">
-			{Bio && (
-				<div class="prose bio">
-					<Bio />
-				</div>
-			)}
+			<div class="prose bio">
+				{Intro && <Intro />}
+				<Journey />
+				{More && <More />}
+			</div>
 
 			{
 				posts.length > 0 && (

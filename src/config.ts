@@ -8,10 +8,11 @@ export const site = {
 export const nav = [
 	{ href: "/", label: "About" },
 	{ href: "/blog/", label: "Blog" },
-	{ href: "/books/", label: "Books" },
-	{ href: "/human/", label: "Human" },
-	// Résumé is hidden for now: rename src/pages/_resume.astro to resume.astro and add
-	// { href: "/resume/", label: "Résumé" } here to bring it back.
+	// Parked for now (pages and content are kept, just not built or linked). To bring one back,
+	// drop the leading underscore from its page and add it here:
+	//   Books:  src/pages/_books.astro + src/pages/_books/   →  { href: "/books/", label: "Books" }
+	//   Human:  src/pages/_human.astro                       →  { href: "/human/", label: "Human" }
+	//   Résumé: src/pages/_resume.astro                      →  { href: "/resume/", label: "Résumé" }
 ];
 
 // `icon` must be one of the names in src/components/Icon.astro
