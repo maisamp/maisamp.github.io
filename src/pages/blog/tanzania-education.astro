@@ -1,0 +1,144 @@
+---
+// A post with a page of its own: it keeps its own colours in light and dark mode.
+// Words are in public/blog/tanzania-education/text.js, numbers in data.js, charts in page.js.
+// The empty tags below are filled by page.js: data-t is a key in text.js, data-n is a source.
+import "@fontsource-variable/schibsted-grotesk";
+import { getEntry } from "astro:content";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import { site } from "../../config";
+
+const post = (await getEntry("blog", "tanzania-education"))!.data;
+const url = new URL("/blog/tanzania-education/", Astro.site);
+const title = `${post.title} · ${site.name}`;
+const dir = "/blog/tanzania-education";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={post.description} />
+		<link rel="canonical" href={url} />
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon.png" type="image/png" />
+		<link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+		<meta name="theme-color" content="#e5e8eb" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={post.description} />
+		<meta property="og:url" content={url} />
+		<meta property="og:type" content="article" />
+		<meta property="og:image" content={new URL(post.cover ?? "/og.jpg", Astro.site)} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href={`${dir}/style.css`} />
+		<script is:inline>
+			// Same light/dark choice as the rest of the site, set before first paint
+			(() => {
+				let t;
+				try {
+					t = localStorage.getItem("theme");
+				} catch {}
+				if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+				document.documentElement.dataset.theme = t;
+			})();
+		</script>
+	</head>
+	<body>
+		<div class="site-top"><Header /></div>
+		<main>
+<div class="bar0"></div>
+<div class="w" id="top"><h1 data-t="h1"></h1><p class="pn" data-t="d0"></p><p class="pn" data-t="d00"></p><p class="pn" data-t="d01"></p><ol id="sys"></ol><h2 data-t="h10" style="margin-top:64px"></h2><p class="dek" data-t="dek"></p>
+<figure><h3 data-t="w1"></h3><p class="st" data-t="w1s"></p><svg class="c" id="f4" style="height:360px" role="img"></svg><p class="no" data-t="wm"></p><p class="so" data-n="nectawb"></p></figure>
+<figure><h3 data-t="c1"></h3><p class="st" data-t="c1s"></p><svg class="c" id="per" style="height:280px" role="img"></svg><p class="no" data-t="c1n"></p><p class="so" data-n="nectawb"></p><div id="tb1"></div></figure></div>
+
+<section id="kenya"><div class="w"><h2 data-t="hk"></h2><p class="dek" data-t="dk"></p>
+<figure><h3 data-t="k1"></h3><p class="st" data-t="k1s"></p><div class="key s" id="kk"></div><div class="sk" id="edu"></div><p class="so" data-n="dhs"></p></figure>
+<figure><h3 data-t="k2"></h3><p class="st" data-t="k2s"></p><svg class="c" id="coh" style="height:300px" role="img"></svg><p class="no" data-t="k2a"></p><p class="so" data-n="dhs"></p></figure>
+<figure><h3 data-t="k4"></h3><p class="st" data-t="k4s"></p><svg class="c" id="lays" style="height:210px" role="img"></svg><p class="no" data-t="k4w"></p><p class="no" data-t="k4n"></p><p class="so" data-n="hci"></p></figure></div></section>
+<section id="abroad"><div class="w"><h2 data-t="ha"></h2><p class="dek" data-t="da"></p>
+<figure><h3 data-t="a1"></h3><p class="st" data-t="a1s"></p><div id="nbr" style="margin-top:14px"></div><p class="no" data-t="a1n"></p><p class="so" data-n="une"></p></figure>
+<div class="two"><figure><h3 data-t="a2"></h3><p class="st" data-t="a2s"></p><svg class="c" id="ten10" style="height:300px" role="img"></svg><p class="so" data-n="une"></p></figure>
+<figure><h3 data-t="q4"></h3><p class="st" data-t="q4s"></p><div id="abr" style="margin-top:14px"></div><p class="no" data-t="q4n"></p><p class="so" data-n="une"></p></figure></div>
+
+</div></section>
+<section id="language"><div class="w"><h2 data-t="hl"></h2><p class="dek" data-t="dl"></p>
+<figure><h3 data-t="a3"></h3><p class="st" data-t="a3s"></p><div id="toe" style="margin-top:14px"></div><p class="no" data-t="a3n"></p><p class="so" data-n="abr"></p></figure>
+<figure><h3 data-t="q3"></h3><p class="st" data-t="q3s"></p><div id="lan" style="margin-top:14px"></div><p class="no" data-t="q3n"></p><p class="so" data-n="lan"></p></figure>
+<div class="two"><figure><h3 data-t="q0"></h3><p class="st" data-t="q0s"></p><div id="fin" style="margin-top:14px"></div><p class="no" data-t="q0n"></p><p class="so" data-n="une"></p></figure>
+<figure><h3 data-t="m1"></h3><p class="st" data-t="m1s"></p><div id="inc" style="margin-top:14px"></div><p class="no" data-t="m1n"></p><p class="so" data-n="inc"></p></figure></div>
+<figure><h3 data-t="q5"></h3><p class="no" data-t="q5n"></p><p class="no" data-t="q5m"></p></figure></div></section>
+
+<section id="gender"><div class="w"><h2 data-t="hg"></h2><p class="dek" data-t="dg"></p>
+<figure><h3 data-t="g1"></h3><p class="st" data-t="g1s"></p><svg class="c" id="rat" style="height:320px" role="img"></svg><p class="so" data-n="necta"></p></figure>
+<figure><h3 data-t="g2"></h3><p class="st" data-t="g2s"></p><div class="key s" id="gk"></div><div class="sk" id="div"></div><p class="so" data-n="necta"></p></figure>
+<div class="two"><figure><h3 data-t="g3"></h3><p class="st" data-t="g3s"></p><div class="key s" id="ofk"></div><div class="sk" id="of"></div><p class="no" data-t="g3n"></p><p class="so" data-n="nectawb"></p></figure>
+<figure><h3 data-t="g4"></h3><p class="st" data-t="g4s"></p><svg class="c" id="gapc" style="height:400px" role="img"></svg><p class="so" data-n="necta"></p></figure></div></div></section>
+<section id="places"><div class="w"><h2 data-t="hp"></h2><p class="dek" data-t="dp"></p><figure><h3 data-t="z1"></h3><p class="st" data-t="z1s"></p><div id="dfin" style="margin-top:14px"></div><p class="no" data-t="z1n"></p><p class="so" data-n="dht"></p></figure><figure><h3 data-t="p1"></h3><p class="st" data-t="p1s"></p><div class="ctl"><label><span data-t="cmp"></span><select id="rg"></select></label></div><svg class="c" id="bump" style="height:600px" role="img"></svg><p class="no" data-t="p1n"></p><p class="so" data-n="necta"></p></figure><figure><h3 data-t="e1"></h3><p class="st" data-t="e1s"></p><svg class="c" id="keep" style="height:420px" role="img"></svg><p class="no" data-t="e1n"></p><p class="so" data-n="npr"></p></figure></div></section>
+<section id="subjects"><div class="w"><h2 data-t="hs"></h2><p class="dek" data-t="ds"></p></div><div class="pick"><div class="w"><label><span data-t="sub"></span><select id="ss"></select></label></div></div>
+<div class="w"><figure id="fg"><h3 data-t="s1"></h3><p class="st" data-t="s1s"></p><div class="key s" id="sk"></div><div class="sk" id="gr"></div><p class="no" data-t="s1n"></p><p class="so" data-n="necta"></p></figure>
+<figure><h3 id="trh"></h3><p class="st" data-t="s2s"></p><div class="two"><div><b class="mm" id="t7h"></b><svg class="c" id="tr7" style="height:240px" role="img"></svg></div><div><b class="mm" id="t4h"></b><svg class="c" id="tr4" style="height:240px" role="img"></svg></div></div><p class="no" id="gpb"></p><p class="so" data-n="necta"></p></figure>
+<figure id="fh"><h3 id="hh"></h3><p class="st" id="hsb"></p><div class="ctl" id="hl"><div class="seg" role="group"><button id="b4"></button><button id="b7"></button></div></div><div id="ten" style="margin-top:14px"></div><button class="btn" id="hm"></button><p class="no" data-t="hn"></p><details id="hd"><summary data-t="yby"></summary><div class="key s" id="hkey"></div><div id="heat" style="margin-top:12px"></div></details><p class="so" data-n="cira"></p></figure>
+<figure id="fd"><h3 id="dh"></h3><p class="st" data-t="d1s"></p><div class="key s" id="dk"></div><div id="dn" style="margin-top:8px"></div><p id="dq" style="margin-top:26px;font-size:16px;line-height:1.4;max-width:62ch"></p><div id="dots" style="margin-top:10px"></div><p class="no" data-t="dqn"></p><p class="so" data-n="cira"></p></figure>
+<figure id="ft"><h3 data-t="ty"></h3><p class="st" data-t="tys"></p><div id="typ" style="margin-top:12px"></div><p class="so" data-n="cira"></p></figure>
+<figure id="fx"><h3 data-t="hd"></h3><p class="st" id="hdx"></p><div id="hard"></div><p class="so" data-n="cira"></p></figure>
+</div></section>
+<section id="end"><div class="w"><h2 data-t="he"></h2><p class="pn" data-t="e01"></p><p class="pn" data-t="e02"></p><p class="pn" data-t="e03"></p></div></section>
+<div class="w" id="foot" style="margin-top:56px;padding-bottom:40px"></div><div id="tip" role="status"></div>
+		</main>
+		<script is:inline src={`${dir}/data.js`}></script>
+		<script is:inline src={`${dir}/text.js`}></script>
+		<script is:inline src={`${dir}/page.js`}></script>
+		<div class="endnav" role="navigation" aria-label="After this post">
+			<div><a href="#" data-top>↑ Back to top</a><a href="/blog/">All posts →</a></div>
+		</div>
+		<script is:inline>
+			document.querySelector("[data-top]").addEventListener("click", (e) => {
+				e.preventDefault();
+				scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+			});
+		</script>
+		<div class="foot"><Footer /></div>
+	</body>
+</html>
+
+<style is:global>
+	/* The site header exactly as on every other page: same colours, light and dark */
+	.site-top {
+		--bg: #e5e8eb;
+		--surface: #eef1f3;
+		--name: #3d5870;
+		--heading: #2f4a62;
+		--muted: #4f6878;
+		--line: #9fb0bb;
+		--accent: #066e69;
+		--accent-soft: rgb(10 158 150 / 0.12);
+		display: flow-root;
+		background: var(--bg);
+	}
+	:root[data-theme="dark"] .site-top {
+		--bg: #0f1a22;
+		--surface: #16242e;
+		--name: #c9d8e2;
+		--heading: #e6eef3;
+		--muted: #93a6b3;
+		--line: #3f5463;
+		--accent: #2cc4bc;
+		--accent-soft: rgb(44 196 188 / 0.14);
+	}
+	.site-top nav {
+		position: static;
+	}
+	.foot {
+		--muted: var(--mute);
+		--accent-fill: #127a35;
+		--on-accent: #fff;
+		border-top: 1px solid var(--line);
+	}
+	.foot p {
+		max-width: none;
+	}
+</style>
