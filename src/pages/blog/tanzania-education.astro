@@ -2,6 +2,7 @@
 // A post with a page of its own: it keeps its own colours in light and dark mode.
 // Words are in public/blog/tanzania-education/text.js, numbers in data.js, charts in page.js.
 // The empty tags below are filled by page.js: data-t is a key in text.js, data-n is a source.
+// data-stage on a figure lists the grades its chart is about; page.js draws a small "where in school" bar above it.
 import "@fontsource-variable/schibsted-grotesk";
 import { getEntry } from "astro:content";
 import Footer from "../../components/Footer.astro";
@@ -68,8 +69,8 @@ const sections = [
 		<main>
 <div class="bar0"></div>
 <div class="w" id="intro"><h1 data-t="h1"></h1><p class="when"><time datetime={post.publishDate.toISOString()}>{formatDate(post.publishDate)}</time></p><p class="pn" data-t="d0"></p><p class="pn" data-t="d00"></p><p class="pn" data-t="d01"></p><ol id="sys"></ol><h2 id="exams" data-t="h10" style="margin-top:64px"></h2><p class="dek" data-t="dek"></p>
-<figure><h3 data-t="w1"></h3><p class="st" data-t="w1s"></p><svg class="c" id="f4" style="height:360px" role="img"></svg><p class="no" data-t="wm"></p><p class="so" data-n="nectawb"></p></figure>
-<figure><h3 data-t="c1"></h3><p class="st" data-t="c1s"></p><svg class="c" id="per" style="height:280px" role="img"></svg><p class="no" data-t="c1n"></p><p class="so" data-n="nectawb"></p><div id="tb1"></div></figure></div>
+<figure data-stage="11"><h3 data-t="w1"></h3><p class="st" data-t="w1s"></p><svg class="c" id="f4" style="height:360px" role="img"></svg><p class="no" data-t="wm"></p><p class="so" data-n="nectawb"></p></figure>
+<figure data-stage="7"><h3 data-t="c1"></h3><p class="st" data-t="c1s"></p><svg class="c" id="per" style="height:280px" role="img"></svg><p class="no" data-t="c1n"></p><p class="so" data-n="nectawb"></p><div id="tb1"></div></figure></div>
 
 <section id="kenya"><div class="w"><h2 data-t="hk"></h2><p class="dek" data-t="dk"></p>
 <figure><h3 data-t="k1"></h3><p class="st" data-t="k1s"></p><div class="key s" id="kk"></div><div class="sk" id="edu"></div><p class="so" data-n="dhs"></p></figure>
@@ -89,18 +90,18 @@ const sections = [
 <figure><h3 data-t="q5"></h3><p class="no" data-t="q5n"></p><p class="no" data-t="q5m"></p></figure></div></section>
 
 <section id="gender"><div class="w"><h2 data-t="hg"></h2><p class="dek" data-t="dg"></p>
-<figure><h3 data-t="g1"></h3><p class="st" data-t="g1s"></p><svg class="c" id="rat" style="height:320px" role="img"></svg><p class="so" data-n="necta"></p></figure>
-<figure><h3 data-t="g2"></h3><p class="st" data-t="g2s"></p><div class="key s" id="gk"></div><div class="sk" id="div"></div><p class="so" data-n="necta"></p></figure>
-<div class="two"><figure><h3 data-t="g3"></h3><p class="st" data-t="g3s"></p><div class="key s" id="ofk"></div><div class="sk" id="of"></div><p class="no" data-t="g3n"></p><p class="so" data-n="nectawb"></p></figure>
-<figure><h3 data-t="g4"></h3><p class="st" data-t="g4s"></p><svg class="c" id="gapc" style="height:400px" role="img"></svg><p class="so" data-n="necta"></p></figure></div></div></section>
-<section id="places"><div class="w"><h2 data-t="hp"></h2><p class="dek" data-t="dp"></p><figure><h3 data-t="z1"></h3><p class="st" data-t="z1s"></p><div id="dfin" style="margin-top:14px"></div><p class="no" data-t="z1n"></p><p class="so" data-n="dht"></p></figure><figure><h3 data-t="p1"></h3><p class="st" data-t="p1s"></p><div class="ctl"><label><span data-t="cmp"></span><select id="rg"></select></label></div><svg class="c" id="bump" style="height:600px" role="img"></svg><p class="no" data-t="p1n"></p><p class="so" data-n="necta"></p></figure><figure><h3 data-t="e1"></h3><p class="st" data-t="e1s"></p><svg class="c" id="keep" style="height:420px" role="img"></svg><p class="no" data-t="e1n"></p><p class="so" data-n="npr"></p></figure></div></section>
+<figure data-stage="7,9,11,13"><h3 data-t="g1"></h3><p class="st" data-t="g1s"></p><svg class="c" id="rat" style="height:320px" role="img"></svg><p class="so" data-n="necta"></p></figure>
+<figure data-stage="11"><h3 data-t="g2"></h3><p class="st" data-t="g2s"></p><div class="key s" id="gk"></div><div class="sk" id="div"></div><p class="so" data-n="necta"></p></figure>
+<div class="two"><figure data-stage="11"><h3 data-t="g3"></h3><p class="st" data-t="g3s"></p><div class="key s" id="ofk"></div><div class="sk" id="of"></div><p class="no" data-t="g3n"></p><p class="so" data-n="nectawb"></p></figure>
+<figure data-stage="7,11"><h3 data-t="g4"></h3><p class="st" data-t="g4s"></p><svg class="c" id="gapc" style="height:400px" role="img"></svg><p class="so" data-n="necta"></p></figure></div></div></section>
+<section id="places"><div class="w"><h2 data-t="hp"></h2><p class="dek" data-t="dp"></p><figure><h3 data-t="z1"></h3><p class="st" data-t="z1s"></p><div id="dfin" style="margin-top:14px"></div><p class="no" data-t="z1n"></p><p class="so" data-n="dht"></p></figure><figure data-stage="4,7,9,11"><h3 data-t="p1"></h3><p class="st" data-t="p1s"></p><div class="ctl"><label><span data-t="cmp"></span><select id="rg"></select></label></div><svg class="c" id="bump" style="height:600px" role="img"></svg><p class="no" data-t="p1n"></p><p class="so" data-n="necta"></p></figure><figure><h3 data-t="e1"></h3><p class="st" data-t="e1s"></p><svg class="c" id="keep" style="height:420px" role="img"></svg><p class="no" data-t="e1n"></p><p class="so" data-n="npr"></p></figure></div></section>
 <section id="subjects"><div class="w"><h2 data-t="hs"></h2><p class="dek" data-t="ds"></p></div><div class="pick"><div class="w"><label><span data-t="sub"></span><select id="ss"></select></label></div></div>
-<div class="w"><figure id="fg"><h3 data-t="s1"></h3><p class="st" data-t="s1s"></p><div class="key s" id="sk"></div><div class="sk" id="gr"></div><p class="no" data-t="s1n"></p><p class="so" data-n="necta"></p></figure>
-<figure><h3 id="trh"></h3><p class="st" data-t="s2s"></p><div class="two"><div><b class="mm" id="t7h"></b><svg class="c" id="tr7" style="height:240px" role="img"></svg></div><div><b class="mm" id="t4h"></b><svg class="c" id="tr4" style="height:240px" role="img"></svg></div></div><p class="no" id="gpb"></p><p class="so" data-n="necta"></p></figure>
-<figure id="fh"><h3 id="hh"></h3><p class="st" id="hsb"></p><div class="ctl" id="hl"><div class="seg" role="group" aria-label="Exam"><button id="b4"></button><button id="b7"></button></div></div><div id="ten" style="margin-top:14px"></div><button class="btn" id="hm"></button><p class="no" data-t="hn"></p><details id="hd"><summary data-t="yby"></summary><div class="key s" id="hkey"></div><div id="heat" style="margin-top:12px"></div></details><p class="so" data-n="cira"></p></figure>
-<figure id="fd"><h3 id="dh"></h3><p class="st" data-t="d1s"></p><div class="key s" id="dk"></div><div id="dn" style="margin-top:8px"></div><p id="dq" style="margin-top:26px;font-size:16px;line-height:1.4;max-width:62ch"></p><div id="dots" style="margin-top:10px"></div><p class="no" data-t="dqn"></p><p class="so" data-n="cira"></p></figure>
-<figure id="ft"><h3 data-t="ty"></h3><p class="st" data-t="tys"></p><div id="typ" style="margin-top:12px"></div><p class="so" data-n="cira"></p></figure>
-<figure id="fx"><h3 data-t="hd"></h3><p class="st" id="hdx"></p><div id="hard"></div><p class="so" data-n="cira"></p></figure>
+<div class="w"><figure data-stage="11" id="fg"><h3 data-t="s1"></h3><p class="st" data-t="s1s"></p><div class="key s" id="sk"></div><div class="sk" id="gr"></div><p class="no" data-t="s1n"></p><p class="so" data-n="necta"></p></figure>
+<figure data-stage="7,11"><h3 id="trh"></h3><p class="st" data-t="s2s"></p><div class="two"><div><b class="mm" id="t7h"></b><svg class="c" id="tr7" style="height:240px" role="img"></svg></div><div><b class="mm" id="t4h"></b><svg class="c" id="tr4" style="height:240px" role="img"></svg></div></div><p class="no" id="gpb"></p><p class="so" data-n="necta"></p></figure>
+<figure data-stage="11" id="fh"><h3 id="hh"></h3><p class="st" id="hsb"></p><div class="ctl" id="hl"><div class="seg" role="group" aria-label="Exam"><button id="b4"></button><button id="b7"></button></div></div><div id="ten" style="margin-top:14px"></div><button class="btn" id="hm"></button><p class="no" data-t="hn"></p><details id="hd"><summary data-t="yby"></summary><div class="key s" id="hkey"></div><div id="heat" style="margin-top:12px"></div></details><p class="so" data-n="cira"></p></figure>
+<figure data-stage="7" id="fd"><h3 id="dh"></h3><p class="st" data-t="d1s"></p><div class="key s" id="dk"></div><div id="dn" style="margin-top:8px"></div><p id="dq" style="margin-top:26px;font-size:16px;line-height:1.4;max-width:62ch"></p><div id="dots" style="margin-top:10px"></div><p class="no" data-t="dqn"></p><p class="so" data-n="cira"></p></figure>
+<figure data-stage="7" id="ft"><h3 data-t="ty"></h3><p class="st" data-t="tys"></p><div id="typ" style="margin-top:12px"></div><p class="so" data-n="cira"></p></figure>
+<figure data-stage="11" id="fx"><h3 data-t="hd"></h3><p class="st" id="hdx"></p><div id="hard"></div><p class="so" data-n="cira"></p></figure>
 </div></section>
 <section id="end"><div class="w"><h2 data-t="he"></h2><p class="pn" data-t="e01"></p><p class="pn" data-t="e02"></p><p class="pn" data-t="e03"></p></div></section>
 <div class="w" id="appendix" style="margin-top:56px;padding-bottom:40px"></div><div id="tip" aria-hidden="true"></div>

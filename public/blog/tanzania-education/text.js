@@ -145,7 +145,14 @@ both:["Government and others"],
 who3:[["Tanzania","Kenya","Uganda"]],
 src:["Source"],
 tab:["Numbers as a table"],
-yrw:["Year"]};
+yrw:["Year"],
+gn:[{4:"Standard Four",7:"Standard Seven",9:"Form Two",11:"Form Four",13:"Form Six"}],
+ge:[{4:"middle of primary",7:"end of primary",9:"middle of secondary",11:"end of secondary",13:"end of advanced secondary"}],
+gr1:["grade"],
+grn:["grades"],
+and:["and"],
+to:["to"],
+nx:[["","one national exam","two national exams","three national exams","four national exams","five national exams"]]};
 const N={
 necta:["gov","NECTA"],
 nectawb:["gov","NECTA, the national exam council; population estimated from World Bank data"],
