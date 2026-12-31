@@ -130,3 +130,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .endnav>div{display:flex;justify-content:space-between;gap:1rem;width:100%;padding-top:18px;border-top:1px solid var(--line)}
 .endnav a{color:var(--hot);font-weight:700;text-decoration:none}
 .endnav a:hover{text-decoration:underline}
+
+/* the conclusion, just before the sources */
+.close p{margin-top:14px;font-size:19px;line-height:1.55}
+.close h2+p{margin-top:18px}

@@ -4222,6 +4222,92 @@ const DATA={
  "LIFE": [
   {
    "h": {
+    "en": "The size of the economy"
+   },
+   "a": {
+    "en": "$51bn"
+   },
+   "b": {
+    "en": "$82bn"
+   },
+   "p": {
+    "en": "GDP in 2016 and 2025, in 2015 dollars so inflation doesn’t count. That’s about 5½% growth a year."
+   },
+   "note": {
+    "en": "World Bank"
+   },
+   "cols": {
+    "v": [
+     15.47,
+     27.35,
+     50.78,
+     82.14
+    ],
+    "l": {
+     "0": "1996",
+     "1": "2006",
+     "2": "2016",
+     "3": "2025"
+    },
+    "hot": 3,
+    "cap": {
+     "en": ""
+    },
+    "g": [],
+    "t": [],
+    "n": [
+     "$15bn",
+     "$27bn",
+     "$51bn",
+     "$82bn"
+    ]
+   }
+  },
+  {
+   "h": {
+    "en": "Income per person"
+   },
+   "a": {
+    "en": "$970"
+   },
+   "b": {
+    "en": "$1,153"
+   },
+   "p": {
+    "en": "GDP per person, 2016 and 2025, in 2015 dollars. The economy grew by about 60%, but there are about 30% more people, so the average person’s share grew by about a fifth."
+   },
+   "note": {
+    "en": "World Bank"
+   },
+   "cols": {
+    "v": [
+     522.33,
+     704.5,
+     970.16,
+     1153.18
+    ],
+    "l": {
+     "0": "1996",
+     "1": "2006",
+     "2": "2016",
+     "3": "2025"
+    },
+    "hot": 3,
+    "cap": {
+     "en": ""
+    },
+    "g": [],
+    "t": [],
+    "n": [
+     "$522",
+     "$705",
+     "$970",
+     "$1,153"
+    ]
+   }
+  },
+  {
+   "h": {
     "en": "Electricity at home"
    },
    "a": {
@@ -4436,6 +4522,22 @@ const DATA={
    }
   }
  ],
+ "CLOSE": {
+  "h": {
+   "en": "So, how much has changed?"
+  },
+  "p": [
+   {
+    "en": "A lot, it turns out. From above, the biggest changes are the ones a government builds: a dam big enough to make a new lake, a new railway, bridges, a capital finally taking shape in Dodoma. The cities keep spreading, and the lights at night reach places that were dark in 2016."
+   },
+   {
+    "en": "But the biggest change is people. Three in ten Tanzanians alive today were born after I left. The economy grew by about 60%, but spread over that many more people, the average person’s income rose by about a fifth. More homes have power, more children are in secondary school and fewer die young. Still, in the countryside two in three people have no electricity, and nine in ten Tanzanians don’t cook with a clean fuel."
+   },
+   {
+    "en": "So the country I’ll go back to is bigger, faster to get around, and brighter at night. For most people living there, everyday life has changed more slowly than the view from above."
+   }
+  ]
+ },
  "END": {
   "h": {
    "en": "Sources"
@@ -4457,7 +4559,7 @@ const DATA={
     "en": "Births since 2017: United Nations, World Population Prospects 2024"
    },
    {
-    "en": "Electricity, child deaths, internet and cooking fuel: World Bank"
+    "en": "Electricity, child deaths, internet, cooking fuel and GDP: World Bank"
    },
    {
     "en": "Region map: geoBoundaries, CC BY 4.0"

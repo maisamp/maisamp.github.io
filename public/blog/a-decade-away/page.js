@@ -6,7 +6,7 @@ const T=(o,tag='span',cls='')=>o?`<${tag}${cls?` class="${cls}"`:''} data-en="${
 const aria=o=>`data-aria-en="${esc(o.en)}"${TWO?` data-aria-sw="${esc(o.sw)}"`:''}`;
 const MO={en:['Jan','Feb','March','April','May','June','July','Aug','Sept','Oct','Nov','Dec'],sw:['Januari','Februari','Machi','Aprili','Mei','Juni','Julai','Agosti','Septemba','Oktoba','Novemba','Desemba']};
 const when=d=>/^\d{4}$/.test(d)?{en:d,sw:d}:Object.fromEntries(['en','sw'].map(l=>[l,`${MO[l][+d.slice(5,7)-1]} ${d.slice(0,4)}`]));
-const {U,MAP,HERO,HOME,PEOPLE,CHAPTERS,CITIES,LIFE,END}=DATA;
+const {U,MAP,HERO,HOME,PEOPLE,CHAPTERS,CITIES,LIFE,CLOSE,END}=DATA;
 if(matchMedia('(pointer:coarse)').matches){U.hint={en:'Pinch the picture to zoom',sw:U.hint.sw};for(const q of HERO.p)q.en=q.en.replace('with your mouse wheel or two fingers','with two fingers')}
 let uid=0;
 const pin=l=>`<span class="pin" data-px="${l.x}" data-py="${l.y}" data-on="${l.on||'both'}" data-m="${l.m||0}">${T(l)}</span>`;
@@ -34,10 +34,11 @@ ${CHAPTERS.map(c=>`<section class="band ${c.cls||''}" style="padding-bottom:0"><
 <section class="earth band"><div class="w"><div class="two reg"><div>${T(PEOPLE.rh,'h2')}${T(PEOPLE.rp,'p','lead')}<svg id="rm" viewBox="0 0 200 193" aria-hidden="true">${PEOPLE.regions.map(r=>`<path d="${r.path}" data-r="${esc(r.id)}" ${/Unguja|Pemba|Mjini/.test(r.id)?'class="isl"':''}/>`).join('')}</svg><div id="rt" aria-live="polite"></div></div><div><div class="tabs"><button type="button" id="bp" aria-pressed="true">${T(U.bypct)}</button><button type="button" id="bn" aria-pressed="false">${T(U.bynum)}</button></div><div id="rows"></div><button type="button" id="more" class="play"></button>${T(PEOPLE.rnote,'small')}</div></div></div></section>
 <section class="band" id="cities"><div class="w">${T(U.cityh,'h2')}${T(U.cityp,'p','lead')}<div class="pick">${CITIES.map((c,i)=>`<button type="button" data-c="${i}">${T(c.title)}</button>`).join('')}</div></div><div id="city"></div></section>
 <section class="night band"><div class="w">${T(U.lifeh,'h2')}${T(U.lifep,'p','lead')}<div class="life">${LIFE.map(l=>`<div>${T(l.h,'h3')}<div class="n">${T(l.a)} <span class="arr">→</span> ${T(l.b)}</div>${cols(l.cols)}${T(l.p,'p')}${T(l.note,'small')}</div>`).join('')}</div></div></section>
+<section class="band close"><div class="w">${T(CLOSE.h,'h2')}${CLOSE.p.map(x=>T(x,'p')).join('')}</div></section>
 <section class="band end"><div class="w">${T(END.h,'h2')}<ul>${END.li.map(l=>T(l,'li')).join('')}</ul></div></section>`;
 // contents: short lines at the edge that open into a list (a round button on phones)
-const SECT=[...document.querySelectorAll('#m>header,#m>section')],SHORT={0:{en:'Start',sw:'Mwanzo'},2:{en:'Born since 2017',sw:'Waliozaliwa tangu 2017'},5:{en:'The move to Dodoma',sw:'Kuhamia Dodoma'},10:{en:'Changes you may have missed',sw:'Mabadiliko mengine'},11:{en:'People, region by region',sw:'Watu, mkoa kwa mkoa'}};
-const HEAD=[0,HERO.series.title,0,HOME.h,...CHAPTERS.map(c=>c.h),0,U.cityh,U.lifeh,END.h];
+const SECT=[...document.querySelectorAll('#m>header,#m>section')],SHORT={0:{en:'Start',sw:'Mwanzo'},2:{en:'Born since 2017',sw:'Waliozaliwa tangu 2017'},5:{en:'The move to Dodoma',sw:'Kuhamia Dodoma'},10:{en:'Changes you may have missed',sw:'Mabadiliko mengine'},11:{en:'People, region by region',sw:'Watu, mkoa kwa mkoa'},14:{en:'How much changed',sw:'Kimebadilika kiasi gani'}};
+const HEAD=[0,HERO.series.title,0,HOME.h,...CHAPTERS.map(c=>c.h),0,U.cityh,U.lifeh,CLOSE.h,END.h];
 $('#m').insertAdjacentHTML('beforebegin',`<aside class="toc" role="navigation" ${aria({en:'Contents',sw:'Yaliyomo'})}><button type="button" class="tb" aria-expanded="false" aria-controls="tl" ${aria({en:'Contents',sw:'Yaliyomo'})}>${SECT.map(()=>'<i></i>').join('')}</button><div class="tl" id="tl">${T({en:'On this page',sw:'Kwenye ukurasa huu'},'p','tt')}<ol><li class="top"><a href="#">↑ ${T({en:'Top',sw:'Juu'})}</a></li>${SECT.map((s,i)=>`<li><a href="#s${i}">${T(SHORT[i]||HEAD[i])}</a></li>`).join('')}</ol></div></aside>`);
 let lang='en';
 const say=(root=document)=>{root.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);const c=lang=='en'?'ariaEn':'ariaSw';root.querySelectorAll('[data-aria-en]').forEach(e=>e.setAttribute('aria-label',e.dataset[c]))};
