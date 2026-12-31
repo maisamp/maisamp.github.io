@@ -1,13 +1,11 @@
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Texts are English. If data.js also carries "sw" texts, a language switch appears at the top.
-const TWO=!!DATA.U.play.sw;if(TWO)$('#m').insertAdjacentHTML('beforebegin','<nav><div class="lang" role="group" aria-label="Language / Lugha"><button id="en" type="button">English</button><button id="sw" type="button">Kiswahili</button></div></nav>');
-const T=(o,tag='span',cls='')=>o?`<${tag}${cls?` class="${cls}"`:''} data-en="${esc(o.en)}"${TWO?` data-sw="${esc(o.sw)}"`:''}></${tag}>`:'';
-const aria=o=>`data-aria-en="${esc(o.en)}"${TWO?` data-aria-sw="${esc(o.sw)}"`:''}`;
-const MO={en:['Jan','Feb','March','April','May','June','July','Aug','Sept','Oct','Nov','Dec'],sw:['Januari','Februari','Machi','Aprili','Mei','Juni','Julai','Agosti','Septemba','Oktoba','Novemba','Desemba']};
-const when=d=>/^\d{4}$/.test(d)?{en:d,sw:d}:Object.fromEntries(['en','sw'].map(l=>[l,`${MO[l][+d.slice(5,7)-1]} ${d.slice(0,4)}`]));
+const T=(o,tag='span',cls='')=>o?`<${tag}${cls?` class="${cls}"`:''} data-en="${esc(o.en)}"></${tag}>`:'';
+const aria=o=>`data-aria-en="${esc(o.en)}"`;
+const MO=['Jan','Feb','March','April','May','June','July','Aug','Sept','Oct','Nov','Dec'];
+const when=d=>({en:/^\d{4}$/.test(d)?d:`${MO[+d.slice(5,7)-1]} ${d.slice(0,4)}`});
 const {U,MAP,HERO,HOME,PEOPLE,CHAPTERS,CITIES,LIFE,CLOSE,END}=DATA;
-if(matchMedia('(pointer:coarse)').matches){U.hint={en:'Pinch the picture to zoom',sw:U.hint.sw};for(const q of HERO.p)q.en=q.en.replace('with your mouse wheel or two fingers','with two fingers')}
+if(matchMedia('(pointer:coarse)').matches){U.hint={en:'Pinch the picture to zoom'};for(const q of HERO.p)q.en=q.en.replace('with your mouse wheel or two fingers','with two fingers')}
 let uid=0;
 const pin=l=>`<span class="pin" data-px="${l.x}" data-py="${l.y}" data-on="${l.on||'both'}" data-m="${l.m||0}">${T(l)}</span>`;
 const bar=hint=>`<div class="bar">${hint?T(U.hint,'span','hint'):''}<button type="button" class="fit" hidden><span class="f1">${T({en:'Show the whole picture'})}</span><span class="f2">${T({en:'Make it bigger'})}</span></button><button type="button" class="whole">${T(U.zall)}</button></div>`;
@@ -37,13 +35,11 @@ ${CHAPTERS.map(c=>`<section class="band ${c.cls||''}" style="padding-bottom:0"><
 <section class="band close"><div class="w">${T(CLOSE.h,'h2')}${CLOSE.p.map(x=>T(x,'p')).join('')}</div></section>
 <section class="band end"><div class="w">${T(END.h,'h2')}<ul>${END.li.map(l=>T(l,'li')).join('')}</ul></div></section>`;
 // contents: short lines at the edge that open into a list (a round button on phones)
-const SECT=[...document.querySelectorAll('#m>header,#m>section')],SHORT={0:{en:'Start',sw:'Mwanzo'},2:{en:'Born since 2017',sw:'Waliozaliwa tangu 2017'},5:{en:'The move to Dodoma',sw:'Kuhamia Dodoma'},10:{en:'Changes you may have missed',sw:'Mabadiliko mengine'},11:{en:'People, region by region',sw:'Watu, mkoa kwa mkoa'},14:{en:'How much changed',sw:'Kimebadilika kiasi gani'}};
+const SECT=[...document.querySelectorAll('#m>header,#m>section')],SHORT={0:{en:'Start'},2:{en:'Born since 2017'},5:{en:'The move to Dodoma'},10:{en:'Changes you may have missed'},11:{en:'People, region by region'},14:{en:'How much changed'}};
 const HEAD=[0,HERO.series.title,0,HOME.h,...CHAPTERS.map(c=>c.h),0,U.cityh,U.lifeh,CLOSE.h,END.h];
-$('#m').insertAdjacentHTML('beforebegin',`<aside class="toc" role="navigation" ${aria({en:'Contents',sw:'Yaliyomo'})}><button type="button" class="tb" aria-expanded="false" aria-controls="tl" ${aria({en:'Contents',sw:'Yaliyomo'})}>${SECT.map(()=>'<i></i>').join('')}</button><div class="tl" id="tl">${T({en:'On this page',sw:'Kwenye ukurasa huu'},'p','tt')}<ol><li class="top"><a href="#">↑ ${T({en:'Top',sw:'Juu'})}</a></li>${SECT.map((s,i)=>`<li><a href="#s${i}">${T(SHORT[i]||HEAD[i])}</a></li>`).join('')}</ol></div></aside>`);
-let lang='en';
-const say=(root=document)=>{root.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);const c=lang=='en'?'ariaEn':'ariaSw';root.querySelectorAll('[data-aria-en]').forEach(e=>e.setAttribute('aria-label',e.dataset[c]))};
-const pick=l=>{lang=l;document.documentElement.lang=l;say();if(TWO){for(const k of['en','sw'])$('#'+k).setAttribute('aria-pressed',k==l);try{localStorage.setItem('lang',l)}catch{}}};
-if(TWO){$('#en').onclick=()=>pick('en');$('#sw').onclick=()=>pick('sw')}
+$('#m').insertAdjacentHTML('beforebegin',`<aside class="toc" role="navigation" ${aria({en:'Contents'})}><button type="button" class="tb" aria-expanded="false" aria-controls="tl" ${aria({en:'Contents'})}>${SECT.map(()=>'<i></i>').join('')}</button><div class="tl" id="tl">${T({en:'On this page'},'p','tt')}<ol><li class="top"><a href="#">↑ ${T({en:'Top'})}</a></li>${SECT.map((s,i)=>`<li><a href="#s${i}">${T(SHORT[i]||HEAD[i])}</a></li>`).join('')}</ol></div></aside>`);
+// the tags above are empty: this fills in their words and labels
+const say=(root=document)=>{root.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en);root.querySelectorAll('[data-aria-en]').forEach(e=>e.setAttribute('aria-label',e.dataset.ariaEn))};
 // a tapped place on the tree map: the same spot from above, then and now
 const ground=(el,k)=>{const s=CHAPTERS.flatMap(c=>c.stories).find(s=>s.id==el.dataset.g).ground[k];el.innerHTML=`${T(s.title,'h4')}${T(s.text,'p')}${show(s)}`;wire(el);say(el);el.parentNode.querySelectorAll(':scope>.spots button').forEach((b,i)=>b.setAttribute('aria-pressed',i==k))};
 const wire=root=>root.querySelectorAll('.show').forEach(w=>{
@@ -60,7 +56,7 @@ let by='pct',all=false,cur='Katavi',open=false;const narrow=matchMedia('(max-wid
 const rows=()=>{const k=r=>by=='pct'?r.pct:r.p22-r.p12,s=[...R].sort((a,b)=>k(b)-k(a)),keep=all?s:s.filter((r,i)=>i<6||i>s.length-5||r.id=='Arusha'||r.id==cur),m=k(s[0]);
  $('#rows').innerHTML=keep.map(r=>`<button type="button" class="row${r.id==cur?' me':''}" data-r="${esc(r.id)}"><span>${T(r.n)}<small>${num(r.p12)} → ${num(r.p22)}</small></span><i style="width:${k(r)/m*100}%"></i><b>${by=='pct'?`+${Math.round(r.pct)}%`:`+${num(r.p22-r.p12)}`}</b></button>`).join('');
  const r=R.find(r=>r.id==cur);document.querySelectorAll('#rm path').forEach(p=>p.classList.toggle('on',p.dataset.r==cur));
- const about=`${T({en:`From ${num(r.p12)} people in 2012 to ${num(r.p22)} in 2022.`,sw:`Kutoka watu ${num(r.p12)} mwaka 2012 hadi ${num(r.p22)} mwaka 2022.`})} ${T(r.about)}`;
+ const about=`${T({en:`From ${num(r.p12)} people in 2012 to ${num(r.p22)} in 2022.`})} ${T(r.about)}`;
  $('#rt').innerHTML=`${T(r.n,'b')}<p>${about}</p>`;
  // on a phone the map is off the screen when you tap a row, so the text opens under that row as well
  if(open&&narrow.matches)$('#rows .me').insertAdjacentHTML('afterend',`<p class="rd">${r.about?.en?T(r.about):about}</p>`);
@@ -89,5 +85,5 @@ document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{city(+b.data
  // Listening on the document also catches the end-of-page link, which comes after this script.
  document.addEventListener('click',e=>{const a=e.target.closest('.tl .top a,a[data-top]');if(!a)return;e.preventDefault();open(false);hold=performance.now()+900;history.replaceState(null,'',location.pathname+location.search);if(calm.matches)return scrollTo(0,0);if(scrollY>innerHeight*1.5)scrollTo(0,innerHeight);scrollTo({top:0,behavior:'smooth'})});
  addEventListener('pointerdown',e=>{if(!t.contains(e.target))open(false)});addEventListener('keydown',e=>{if(e.key=='Escape'&&t.classList.contains('open')){open(false);b.focus()}})}
-let first=location.hash=='#sw'?'sw':null;try{first??=localStorage.getItem('lang')}catch{}pick(TWO&&first=='sw'?'sw':'en');
+say();
 }
