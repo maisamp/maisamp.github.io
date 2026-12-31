@@ -35,7 +35,7 @@ import Icon from "./Icon.astro";
 
 <script>
 	// A small reward for curious people: the code and pictures load on the first click
-	const otter = document.querySelector<HTMLButtonElement>(".otter")!;
+	const otter = document.querySelector<HTMLButtonElement>("button.otter")!;
 	otter.addEventListener("click", async () => {
 		if (otter.dataset.tide) return;
 		const { highTide } = await import("../scripts/high-tide");
