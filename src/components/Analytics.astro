@@ -1,0 +1,15 @@
+---
+// Visit counter (GoatCounter: no cookies, no personal data). It only counts on the real site,
+// so previews and local copies don't add to the numbers. Dashboard: https://maisam.goatcounter.com
+---
+
+<script is:inline>
+	if (location.hostname === "maisamp.github.io") {
+		window.goatcounter = { endpoint: "https://maisam.goatcounter.com/count" };
+		const s = document.createElement("script");
+		s.async = true;
+		s.src = "https://gc.zgo.at/count.js";
+		s.dataset.goatcounter = "https://maisam.goatcounter.com/count";
+		document.head.appendChild(s);
+	}
+</script>

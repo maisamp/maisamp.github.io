@@ -33,3 +33,7 @@ Images go in `public/assets/`. To call out a figure as a big number, put this on
 <p class="stat"><strong>3 h → 4 min</strong> crossing the gulf, before and after the bridge</p>
 ```
  Add `draft: true` to keep a post off the live site while you work on it.
+
+## Visits
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com) (no cookies, no personal data); the dashboard is at https://maisam.goatcounter.com. Every page that uses the site layout is counted automatically. A post with a page of its own (like A Decade Away) needs `<Analytics />` in its `<head>`. Only visits on maisamp.github.io count, so previews and local copies don't.
