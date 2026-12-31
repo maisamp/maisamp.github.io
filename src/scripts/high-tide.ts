@@ -37,7 +37,7 @@ let running = false;
 export async function highTide(button: HTMLButtonElement) {
 	if (running) return;
 	running = true;
-	const rest = button.querySelector<HTMLImageElement>("img")!;
+	const rest = button.querySelector<HTMLElement>(".face")!;
 	const [arm, body, foot, head, muzzle] = await Promise.all([armSrc, bodySrc, footSrc, headSrc, muzzleSrc].map((i) => load(i.src))).catch(() => {
 		running = false;
 		return [] as HTMLImageElement[];
@@ -115,10 +115,10 @@ export async function highTide(button: HTMLButtonElement) {
 
 	const full = () => (W < 600 ? 0.74 : 1);
 	const pose = () => {
-		// The footer picture is 330 units wide with the neck 60 in and the spine 74 down
+		// Centered on the footer emoji and a little wider than it, so the two can trade places
 		const r = rest.getBoundingClientRect();
-		const k = r.width / 330;
-		return { k, x: dir > 0 ? r.left + 60 * k : r.right - 60 * k, y: r.top + 74 * k };
+		const k = (rest.offsetWidth * 1.4) / 330;
+		return { k, x: r.left + r.width / 2 - dir * 105 * k, y: r.top + r.height / 2 + 14 * k };
 	};
 	let dir = 1; // 1: head on the left
 	let size = pose().k;
@@ -129,6 +129,7 @@ export async function highTide(button: HTMLButtonElement) {
 	});
 	const girth = [16, 21, 24, 26, 26, 24, 19, 11, 8, 6, 3];
 	let afloat = false;
+	let shown = 0; // fades in as the emoji fades out
 	let landing = 0;
 	let landed = false;
 	let roll = 1; // which side of the spine the belly is on; crossfades when it turns over
@@ -346,13 +347,14 @@ export async function highTide(button: HTMLButtonElement) {
 		}
 	};
 	const drawOtter = () => {
+		ctx.globalAlpha = shown;
 		limb(foot, HIP, 10, feet[1].a, 0.27, 60);
 		const rubbing = groom > 0.2 && groom < 2.4;
 		if (!rubbing) limb(arm, 0.145, 15, arms[1].a, 0.29, 37);
 		// Rolling over is a crossfade between belly-up and back-up fur
 		const up = clamp((roll + 1) / 2);
 		if (up < 1) skin(-1);
-		if (up > 0) { ctx.globalAlpha = up; skin(1); ctx.globalAlpha = 1; }
+		if (up > 0) { ctx.globalAlpha = up * shown; skin(1); ctx.globalAlpha = shown; }
 		limb(foot, HIP + 0.005, 4, feet[0].a, 0.27, 60);
 		if (!rubbing) limb(arm, 0.132, 2, arms[0].a, 0.29, 37);
 
@@ -385,6 +387,7 @@ export async function highTide(button: HTMLButtonElement) {
 			}
 		}
 		if (rubbing) { limb(arm, 0.145, 15, arms[1].a, 0.29, 37); limb(arm, 0.132, 6, arms[0].a, 0.29, 37); }
+		ctx.globalAlpha = 1;
 	};
 
 	/* ---------- Plug, chain and float ---------- */
@@ -569,7 +572,7 @@ export async function highTide(button: HTMLButtonElement) {
 
 	/* ---------- Run ---------- */
 
-	button.dataset.tide = "plugged";
+	button.dataset.tide = "filling"; // the emoji stays put until the water lifts it
 	root.classList.toggle("calm", calm);
 	const finish = () => {
 		off.abort();
@@ -599,6 +602,7 @@ export async function highTide(button: HTMLButtonElement) {
 		const edge = H - hole.y; // height of the footer otter above the bottom of the window
 		if (!afloat && !landed && level > edge + 2) {
 			afloat = true;
+			button.dataset.tide = "plugged";
 			if (calm) {
 				// No ride up: start on the surface at full size
 				size = full();
@@ -635,11 +639,11 @@ export async function highTide(button: HTMLButtonElement) {
 			if (landing >= 1 && !landed) {
 				landed = true;
 				afloat = false;
-				rest.style.transform = dir < 0 ? "scaleX(-1)" : "";
 				button.dataset.tide = "back";
 			}
 		}
-		if (!landed) mood(dt);
+		shown = clamp(shown + (afloat ? dt : -dt) * 7);
+		mood(dt);
 		if (state === "drain") { if (level < edge) tug = null; }
 		moveChain(dt);
 
@@ -669,7 +673,7 @@ export async function highTide(button: HTMLButtonElement) {
 			ctx.fillStyle = dark ? "rgb(60 170 172 / .2)" : "rgb(110 200 196 / .38)";
 			ctx.fill();
 		}
-		if (!landed) drawOtter();
+		if (shown > 0) drawOtter();
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		const g = ctx.createLinearGradient(0, y0, 0, H);
 		const tint = dark ? [[38, 150, 152, 0.4], [10, 70, 92, 0.62], [5, 38, 58, 0.8]] : [[64, 178, 173, 0.42], [28, 128, 142, 0.56], [12, 82, 108, 0.74]];

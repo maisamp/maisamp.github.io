@@ -1,5 +1,4 @@
 ---
-import otter from "../assets/otter/rest.webp";
 import { site, socials } from "../config";
 import Icon from "./Icon.astro";
 ---
@@ -28,7 +27,7 @@ import Icon from "./Icon.astro";
 					<ellipse cx="17" cy="4.3" rx="2.6" ry="1.1" fill="#c9d8de" />
 				</g>
 			</svg>
-			<img src={otter.src} width="330" height="120" alt="" />
+			<span class="face" aria-hidden="true">🦦</span>
 		</button>
 		© {new Date().getFullYear()} {site.name}
 	</p>
@@ -102,20 +101,24 @@ import Icon from "./Icon.astro";
 		grid-area: 1 / 1;
 	}
 
-	.otter img {
-		display: block;
-		width: 58px;
-		height: auto;
+	.face {
+		font-size: 1.25rem;
+		line-height: 1;
+		transition:
+			opacity 0.2s,
+			scale 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
 	}
 
-	.otter:hover img {
-		animation: otter-bob 1.6s ease-in-out infinite;
+	.otter:hover .face {
+		animation: otter-wiggle 0.5s ease-in-out;
 	}
 
-	@keyframes otter-bob {
-		50% {
-			translate: 0 -3px;
-			rotate: -3deg;
+	@keyframes otter-wiggle {
+		25% {
+			rotate: -12deg;
+		}
+		75% {
+			rotate: 12deg;
 		}
 	}
 
@@ -130,8 +133,9 @@ import Icon from "./Icon.astro";
 		pointer-events: none;
 	}
 
-	.otter:is([data-tide="plugged"], [data-tide="open"]) img {
-		visibility: hidden;
+	.otter:is([data-tide="plugged"], [data-tide="open"]) .face {
+		opacity: 0;
+		scale: 0.6;
 		animation: none;
 	}
 

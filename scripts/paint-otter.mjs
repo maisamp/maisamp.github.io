@@ -1,4 +1,4 @@
-// Paints the footer otter, hair by hair, as separate parts that src/scripts/high-tide.ts bends and moves.
+// Paints the High tide otter, hair by hair, as separate parts that src/scripts/high-tide.ts bends and moves.
 // Only needed if you want to change how the otter looks:  node scripts/paint-otter.mjs
 import { mkdirSync } from "node:fs";
 import sharp from "sharp";
@@ -156,18 +156,4 @@ const save = async (name, w, h, body, out) => {
 	});
 	for (let j = 0; j < 500; j++) { const v = rnd(-1, 1), q = rnd(-20, 90); s += hair(ax + q, ay + v * 42, rnd(-0.2, 0.2) + v * 0.15, rnd(20, 40), rnd(1.6, 3.2), css(mix(rgb("#7d5f4a"), rgb("#2f1f18"), (v + 1) / 2), rnd(0.8, 1.2))); }
 	await save("foot", W, H, fade(s, W, H, 22, 95), 230);
-}
-
-/* ---- The whole otter at rest, for the footer button. Same layout as rest() in high-tide.ts ---- */
-{
-	const uri = async (n) => `data:image/png;base64,${(await sharp(`${OUT}${n}.webp`).png().toBuffer()).toString("base64")}`;
-	const [body, head, muzzle, arm, foot] = await Promise.all(["body", "head", "muzzle", "arm", "foot"].map(uri));
-	const part = (href, w, h, x, y, rot, k, ox, oy) => `<image href="${href}" width="${w}" height="${h}" transform="translate(${x} ${y}) rotate(${rot}) scale(${k}) translate(${-ox} ${-oy})"/>`;
-	const eye = (x) => `<circle cx="${x}" cy="128" r="12" fill="#120c0b"/><circle cx="${x - 4}" cy="123" r="4" fill="#fff"/>`;
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="660" height="240" viewBox="-60 -74 330 120">
-		${part(foot, 230, 120, 163, -10, -72, 0.27, 20, 60)}${part(arm, 180, 75, 36, -15, -14, 0.29, 20, 37)}
-		${part(body, 700, 190, 0, 0, 0, 250 / 670, 12, 95)}
-		${part(foot, 230, 120, 165, -4, -50, 0.27, 20, 60)}${part(arm, 180, 75, 33, -2, -34, 0.29, 20, 37)}
-		<g transform="translate(-12 -14) scale(.285) translate(-160 -142)"><image href="${head}" width="320" height="280"/><image href="${muzzle}" width="320" height="280"/>${eye(107)}${eye(213)}</g></svg>`;
-	await sharp(Buffer.from(svg), { unlimited: true }).resize(330).webp({ quality: 86 }).toFile(`${OUT}rest.webp`);
 }
