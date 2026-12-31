@@ -205,9 +205,10 @@ import Icon from "./Icon.astro";
 		translate: -50% 0;
 		padding: 0.3rem 0.75rem;
 		border-radius: 999px;
-		background: var(--surface);
-		color: var(--heading);
-		box-shadow: var(--shadow);
+		/* the standalone posts don't load the site palette, hence the fallbacks */
+		background: var(--surface, #eef1f3);
+		color: var(--heading, #2f4a62);
+		box-shadow: var(--shadow, 0 1px 2px rgb(40 67 92 / 0.12), 0 6px 18px rgb(40 67 92 / 0.1));
 		font: 600 0.9rem/1.4 "Schibsted Grotesk Variable", system-ui, sans-serif;
 		white-space: nowrap;
 		pointer-events: none;
