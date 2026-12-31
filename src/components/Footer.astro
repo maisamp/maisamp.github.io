@@ -16,18 +16,30 @@ import Icon from "./Icon.astro";
 		}
 	</ul>
 	<p>
-		<button class="otter" type="button" aria-label="Pet the otter">🦦</button>
+		<button class="otter" type="button" aria-label="Pet the otter">
+			<svg class="drain" viewBox="0 0 34 14" aria-hidden="true">
+				<ellipse cx="17" cy="7" rx="16" ry="6" fill="#8fa3ae" />
+				<ellipse cx="17" cy="6.3" rx="15.5" ry="5.4" fill="#d5dfe4" />
+				<ellipse cx="17" cy="6.8" rx="11.5" ry="3.8" fill="#12202a" />
+				<g class="plug">
+					<ellipse cx="17" cy="5.8" rx="11" ry="3.7" fill="#23323c" />
+					<ellipse cx="17" cy="4.8" rx="10" ry="3" fill="#3d525e" />
+					<ellipse cx="17" cy="4.3" rx="2.6" ry="1.1" fill="#c9d8de" />
+				</g>
+			</svg>
+			<span class="face" aria-hidden="true">🦦</span>
+		</button>
 		© {new Date().getFullYear()} {site.name}
 	</p>
 </footer>
 
 <script>
-	// A small reward for curious people
-	const otter = document.querySelector<HTMLButtonElement>(".otter")!;
-	otter.addEventListener("click", () => {
-		otter.classList.remove("float");
-		void otter.offsetWidth;
-		otter.classList.add("float");
+	// A small reward for curious people: the code and pictures load on the first click
+	const otter = document.querySelector<HTMLButtonElement>("button.otter")!;
+	otter.addEventListener("click", async () => {
+		if (otter.dataset.tide) return;
+		const { highTide } = await import("../scripts/high-tide");
+		highTide(otter);
 	});
 </script>
 
@@ -73,48 +85,154 @@ import Icon from "./Icon.astro";
 	}
 
 	.otter {
-		font-size: 1.25rem;
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		min-height: 44px;
+		padding: 0 0.35rem;
+		margin: -0.75rem 0;
 		background: none;
 		border: 0;
-		padding: 0 0.25rem;
 		cursor: pointer;
-		vertical-align: -0.15em;
-		display: inline-block;
+		vertical-align: middle;
 	}
 
-	.otter:hover {
-		animation: wiggle 0.5s ease-in-out;
+	.otter > * {
+		grid-area: 1 / 1;
 	}
 
-	.otter.float {
-		animation: backstroke 1.6s ease-in-out;
+	.face {
+		font-size: 1.25rem;
+		line-height: 1;
+		transition:
+			opacity 0.2s,
+			scale 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
 	}
 
-	@keyframes wiggle {
+	.otter:hover .face {
+		animation: otter-wiggle 0.5s ease-in-out;
+	}
+
+	@keyframes otter-wiggle {
 		25% {
-			transform: rotate(-12deg);
+			rotate: -12deg;
 		}
 		75% {
-			transform: rotate(12deg);
+			rotate: 12deg;
 		}
 	}
 
-	/* Otters float on their backs */
-	@keyframes backstroke {
-		20% {
-			transform: rotate(180deg) translateY(0);
-		}
-		40% {
-			transform: rotate(180deg) translateY(4px);
-		}
-		60% {
-			transform: rotate(180deg) translateY(-2px);
-		}
-		80% {
-			transform: rotate(180deg) translateY(3px);
-		}
+	/* While the page is flooded, a bath plug sits where the otter was */
+	.drain {
+		width: 34px;
+		opacity: 0;
+		transition: opacity 0.4s;
+	}
+
+	.otter[data-tide] {
+		pointer-events: none;
+	}
+
+	.otter:is([data-tide="plugged"], [data-tide="open"]) .face {
+		opacity: 0;
+		scale: 0.6;
+		animation: none;
+	}
+
+	.otter:is([data-tide="plugged"], [data-tide="open"]) .drain {
+		opacity: 1;
+	}
+
+	.otter[data-tide="open"] .plug {
+		display: none;
+	}
+
+	/* Added to the page by high-tide.ts */
+	:global(.tide) {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	:global(.tide canvas) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	:global(.tide-otter) {
+		position: absolute;
+		top: 0;
+		left: 0;
+		border-radius: 40px;
+		pointer-events: auto;
+		touch-action: none;
+		cursor: grab;
+	}
+
+	:global(.tide-otter:active) {
+		cursor: grabbing;
+	}
+
+	:global(.tide-float) {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 52px;
+		height: 52px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		cursor: grab;
+		touch-action: none;
+		visibility: hidden;
+	}
+
+	:global(.tide.ready .tide-float) {
+		visibility: visible;
+		pointer-events: auto;
+	}
+
+	/* The hint shows for a few seconds, then only on hover or focus */
+	:global(.tide-float span) {
+		position: absolute;
+		bottom: 100%;
+		left: 50%;
+		translate: -50% 0;
+		padding: 0.3rem 0.75rem;
+		border-radius: 999px;
+		/* the standalone posts don't load the site palette, hence the fallbacks */
+		background: var(--surface, #eef1f3);
+		color: var(--heading, #2f4a62);
+		box-shadow: var(--shadow, 0 1px 2px rgb(40 67 92 / 0.12), 0 6px 18px rgb(40 67 92 / 0.1));
+		font: 600 0.9rem/1.4 "Schibsted Grotesk Variable", system-ui, sans-serif;
+		white-space: nowrap;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.25s;
+	}
+
+	:global(.tide.ready .tide-float span) {
+		animation: tide-hint 6s;
+	}
+
+	:global(.tide.calm.ready .tide-float span),
+	:global(.tide-float:is(:hover, :focus-visible) span) {
+		opacity: 1;
+	}
+
+	@keyframes tide-hint {
+		0%,
 		100% {
-			transform: rotate(360deg);
+			opacity: 0;
+		}
+		8%,
+		88% {
+			opacity: 1;
 		}
 	}
 </style>
