@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 
 <Base title="Not found">
 	<div class="column lost">
-		<p class="otter" aria-hidden="true">🦦</p>
+		<img class="otter" src="/favicon.png?v=2" width="80" height="80" alt="" />
 		<h1 class="page-title">This page swam off.</h1>
 		<p>Try the <a href="/">home page</a> instead.</p>
 	</div>
@@ -16,8 +16,6 @@ import Base from "../layouts/Base.astro";
 		padding-top: 2rem;
 	}
 	.otter {
-		font-size: 4rem;
-		margin: 0;
 		display: inline-block;
 		animation: bob 3s ease-in-out infinite;
 	}

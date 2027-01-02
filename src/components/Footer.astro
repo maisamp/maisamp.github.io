@@ -27,7 +27,8 @@ import Icon from "./Icon.astro";
 					<ellipse cx="17" cy="4.3" rx="2.6" ry="1.1" fill="#c9d8de" />
 				</g>
 			</svg>
-			<span class="face" aria-hidden="true">🦦</span>
+			{/* A picture, not the 🦦 character: every device draws the character differently */}
+			<img class="face" src="/icon.svg?v=2" width="24" height="24" alt="" />
 		</button>
 		© {new Date().getFullYear()} {site.name}
 	</p>
@@ -102,8 +103,7 @@ import Icon from "./Icon.astro";
 	}
 
 	.face {
-		font-size: 1.25rem;
-		line-height: 1;
+		display: block;
 		transition:
 			opacity 0.2s,
 			scale 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
